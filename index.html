@@ -1,21 +1,21 @@
- <!DOCTYPE html>
+
+<!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
 
     <meta charset="UTF-8">
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Marcos Moscoso | Consultoria Imobiliária</title>
 
-    <!-- Favicon -->
+    <!-- FAVICON -->
     <link rel="icon" type="image/png" href="img/logo.png">
 
     <!-- CSS -->
     <link rel="stylesheet" href="style.css">
 
-    <!-- Fonte Google -->
+    <!-- FONTE GOOGLE -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -26,50 +26,52 @@
 </head>
 
 <body>
-    <header class="header">
 
-    <div class="logo">
-        <img src="img/logo.png" alt="Logo da Imobiliária">
-    </div>
-
-    <nav class="menu">
-        <ul>
-
-            <li>
-                <a href="index.html" class="ativo">
-                    Início
-                </a>
-            </li>
-
-            <li>
-                <a href="imoveis.html">
-                    Imóveis
-                </a>
-            </li>
-        
-            </li>
-
-    
-                <a href="#sobre.html">
-                    Sobre
-                </a>
-            </li>
-
-            <li>
-                <a href="#contato.html">
-                    Contato
-                </a>
-            </li>
-
-        </ul>
-    </nav>
-
-</header>
-
-
- <!-- ==================================================
+    <!-- ==================================================
          CABEÇALHO
     ================================================== -->
+
+    <header class="header">
+
+        <div class="logo">
+            <img src="img/logo.png" alt="Logo da Imobiliária">
+        </div>
+
+        <nav class="menu">
+
+            <ul>
+
+                <li>
+                    <a href="index.html" class="ativo">
+                        Início
+                    </a>
+                </li>
+
+                <li>
+                    <a href="imoveis.html">
+                        Imóveis
+                    </a>
+                </li>
+
+                <li>
+                    <a href="sobre.html">
+                        Sobre
+                    </a>
+                </li>
+
+                <li>
+                    <a href="#contato">
+                        Contato
+                    </a>
+                </li>
+
+            </ul>
+
+        </nav>
+
+    </header>
+
+
     <!-- ==================================================
          HERO
     ================================================== -->
@@ -95,25 +97,24 @@
 
             <div class="hero-botoes">
 
-                <a href="imoveis.html"
+                <a
+                    href="imoveis.html"
                     class="botao-principal">
                     Ver imóveis
                 </a>
-                  
-            <a href="https://wa.me/5591981253560"
-            class="botao-secundario"
-            target="_blank"
-            rel="noopener noreferrer">
-                Falar com o corretor
-            </a>
 
+                <a
+                    href="https://wa.me/5591981253560"
+                    class="botao-secundario"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    Falar com o corretor
+                </a>
 
             </div>
 
         </div>
 
-
-        <!-- IMAGEM DE DESTAQUE -->
 
         <div class="hero-imagem">
 
@@ -130,7 +131,7 @@
          IMÓVEIS EM DESTAQUE
     ================================================== -->
 
-    <section class="imoveis">
+    <section class="imoveis" id="imoveis">
 
         <div class="titulo-secao">
 
@@ -138,97 +139,19 @@
                 ENCONTRE SEU IMÓVEL
             </span>
 
-        
+            <h2>
+                Imóveis disponíveis
+            </h2>
 
             <p>
                 Confira algumas das melhores oportunidades disponíveis.
             </p>
 
         </div>
+
+        <!-- OS IMÓVEIS SERÃO CARREGADOS PELO JAVASCRIPT -->
+
         <div class="cards-imoveis" id="cardsImoveis">
-</div>
-    
-        
-
-            <div class="card">
-
-                <img
-                    src="img/casa-2.jpg"
-                    alt="Residencial Independência">
-
-                <div class="card-conteudo">
-
-                    <span class="tipo-imovel">
-                        Apartamento
-                    </span>
-
-                    <h3>
-                        Residencial Independência
-                    </h3>
-
-                    <p>
-                        Apartamento totalmente reformado,
-                        com sala, cozinha, área de serviço,
-                        2 quartos, banheiro social e garagem coberta.
-                    </p>
-
-                    <div class="detalhes">
-                    </div>
-
-                    <h4>
-                        Aluguel: R$ 1.200,00
-                    </h4>
-
-                <div>
-               <a href="imoveis.html?id=5"
-                    class="botao">
-                    Ver detalhes
-                </a>
-                </div>            
-
-             <div class="card">
-
-                <img
-                    src="img/casa-3.jpg"
-                    
-                    alt="Casa moderna">
-
-                <div class="card-conteudo">
-
-                    <span class="tipo-imovel">
-                        Casa
-                    </span>
-
-                    <h3>
-                        Casa Moderna
-                    </h3>
-
-                    <p>
-                        Excelente imóvel localizado em
-                        Belém, com ambientes confortáveis
-                        e ótimo espaço.
-                    </p>
-
-                    <div class="detalhes">
-
-                        <span>🛏 2 quartos</span>
-
-                        <span>🚿 2 banheiros</span>
-
-                        <span>🚗 Garagem</span>
-
-                    
-                    <h4>
-                        Consulte o valor
-                    </h4>
-
-                    <a href="imoveis.html" class="botao">
-                        Ver detalhes
-                    </a>
-
-                </div>
-
-            </div>
 
         </div>
 
@@ -255,13 +178,12 @@
                 Entre em contato e fale diretamente
                 com o corretor.
             </p>
-            <a href="index.html#contato-formulario"
-              class="botao-interesse">
-               Tenho interesse
 
-             </a>
-            
-            
+            <a
+                href="#contato-formulario"
+                class="botao-interesse">
+                Tenho interesse
+            </a>
 
         </div>
 
@@ -284,7 +206,6 @@
 
             </div>
 
-
             <h2>
                 Fale conosco
             </h2>
@@ -293,17 +214,11 @@
                 Preencha seus dados para entrar em contato.
             </p>
 
-
-        
-
-                   
-
-                   <form id="formContato">
+            <form id="formContato">
 
                 <p id="mensagemSucesso" style="display: none;">
                     Mensagem enviada com sucesso!
                 </p>
-
 
                 <!-- NOME -->
 
@@ -353,7 +268,7 @@
                         type="tel"
                         id="telefone"
                         name="telefone"
-                        placeholder=" 9198125-3560">
+                        placeholder="9198125-3560">
 
                 </div>
 
@@ -415,7 +330,9 @@
                 <button
                     type="submit"
                     class="botao-formulario">
+
                     Enviar mensagem
+
                 </button>
 
             </form>
@@ -438,7 +355,8 @@
                 class="social-link instagram"
                 aria-label="Instagram"
                 title="Instagram"
-                target="_blank">
+                target="_blank"
+                rel="noopener noreferrer">
                 ◎
             </a>
 
@@ -447,7 +365,8 @@
                 class="social-link facebook"
                 aria-label="Facebook"
                 title="Facebook"
-                target="_blank">
+                target="_blank"
+                rel="noopener noreferrer">
                 f
             </a>
 
@@ -456,7 +375,8 @@
                 class="social-link whatsapp"
                 aria-label="WhatsApp"
                 title="WhatsApp"
-                target="_blank">
+                target="_blank"
+                rel="noopener noreferrer">
                 ◔
             </a>
 
@@ -512,10 +432,12 @@
     </footer>
 
 
-    <!-- JAVASCRIPT -->
+    <!-- ==================================================
+         JAVASCRIPT
+    ================================================== -->
+
     <script src="java.js/contatos.js"></script>
     <script src="java.js/imoveis.js"></script>
-    
 
 </body>
 

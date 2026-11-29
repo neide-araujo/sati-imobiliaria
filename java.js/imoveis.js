@@ -1,8 +1,7 @@
- const API_IMOVEIS_URL = 'https://sati-imobiliaria-3.onrender.com';
- 
+const API_IMOVEIS_URL = 'https://sati-imobiliaria-3.onrender.com';
 
 // =====================================================
-// BUSCAR IMÓVEIS NO BANCO DE DADOS
+// BUSCAR IMÓVEIS
 // =====================================================
 
 async function buscarImoveis() {
@@ -12,8 +11,15 @@ async function buscarImoveis() {
         throw new Error('Erro ao buscar imóveis.');
     }
 
-    return await resposta.json();
+    const imoveis = await resposta.json();
+
+    if (!Array.isArray(imoveis)) {
+        throw new Error('A API não retornou uma lista de imóveis.');
+    }
+
+    return imoveis;
 }
+
 
 // =====================================================
 // FORMATAR PREÇO
@@ -22,7 +28,7 @@ async function buscarImoveis() {
 function formatarPreco(preco) {
     const valor = Number(preco);
 
-    if (isNaN(valor)) {
+    if (preco === null || preco === undefined || preco === '' || isNaN(valor)) {
         return 'Consulte o valor';
     }
 
@@ -32,30 +38,124 @@ function formatarPreco(preco) {
     });
 }
 
+
+// =====================================================
+// IDENTIFICAR O ENDEREÇO DAS FOTOS
+// =====================================================
+
+function extrairUrlFoto(foto) {
+
+    if (typeof foto === 'string') {
+        return foto.trim();
+    }
+
+    if (foto && typeof foto === 'object') {
+        return (
+            foto.url ||
+            foto.display_url ||
+            foto.image?.url ||
+            foto.data?.url ||
+            ''
+        );
+    }
+
+    return '';
+}
+
+
+// =====================================================
+// ORGANIZAR AS FOTOS DO IMÓVEL
+// =====================================================
+
+function normalizarFotos(imovel) {
+
+    let fotos = imovel?.fotos;
+
+    // Caso o banco retorne as fotos como texto JSON
+    if (typeof fotos === 'string') {
+        try {
+            fotos = JSON.parse(fotos);
+        } catch {
+            // Se for uma URL simples, transforma em lista
+            fotos = [fotos];
+        }
+    }
+
+    if (!Array.isArray(fotos)) {
+        fotos = fotos ? [fotos] : [];
+    }
+
+    fotos = fotos
+        .map(extrairUrlFoto)
+        .filter(foto => foto !== '');
+
+    // Tenta usar os campos antigos se não houver fotos na lista
+    if (fotos.length === 0 && imovel?.caminho) {
+        fotos.push(extrairUrlFoto(imovel.caminho));
+    }
+
+    if (fotos.length === 0 && imovel?.foto) {
+        fotos.push(extrairUrlFoto(imovel.foto));
+    }
+
+    return fotos.filter(foto => foto !== '');
+}
+
+
+// =====================================================
+// MONTAR O CAMINHO DA FOTO
+// =====================================================
+
+function resolverCaminhoFoto(foto) {
+
+    if (!foto) {
+        return '';
+    }
+
+    // Fotos hospedadas no ImgBB ou em outro servidor
+    if (/^(https?:\/\/|data:|blob:)/i.test(foto)) {
+        return foto;
+    }
+
+    // Fotos que já estão dentro do projeto
+    if (foto.startsWith('img/') || foto.startsWith('./')) {
+        return foto;
+    }
+
+    // Fotos armazenadas no servidor do backend
+    if (foto.startsWith('/')) {
+        return `${API_IMOVEIS_URL}${foto}`;
+    }
+
+    return `${API_IMOVEIS_URL}/${foto}`;
+}
+
+
 // =====================================================
 // CARREGAR IMÓVEIS NA PÁGINA INICIAL
 // =====================================================
 
-    async function carregarImoveisHome() {
-        const container = document.getElementById('cardsImoveis');
+async function carregarImoveisHome() {
 
-        if (!container) {
-            return;
-        }
+    const container = document.getElementById('cardsImoveis');
 
-        try {
-            const imoveis = await buscarImoveis();
+    if (!container) {
+        return;
+    }
 
-            container.innerHTML = '';
+    try {
 
-            imoveis.forEach(imovel => {
+        const imoveis = await buscarImoveis();
 
-                const foto =
-        imovel.fotos && imovel.fotos.length > 0
-        ? (imovel.fotos[0].startsWith('http')
-            ? imovel.fotos[0]
-            : `${API_IMOVEIS_URL}/${imovel.fotos[0]}`)
-        : 'img/casa-1.jpg';
+        container.innerHTML = '';
+
+        imoveis.forEach(imovel => {
+
+            const fotos = normalizarFotos(imovel);
+
+            const foto = fotos.length > 0
+                ? resolverCaminhoFoto(fotos[0])
+                : 'img/casa-1.jpg';
 
             const card = document.createElement('div');
 
@@ -105,7 +205,7 @@ function formatarPreco(preco) {
                     </strong>
 
                     <a
-                    href="imoveis.html?id=${imovel.id}"
+                        href="imoveis.html?id=${encodeURIComponent(imovel.id)}"
                         class="botao"
                     >
                         Ver o imóvel
@@ -115,16 +215,19 @@ function formatarPreco(preco) {
             `;
 
             container.appendChild(card);
+
         });
 
     } catch (erro) {
 
         console.error(
-            'Erro ao carregar imóveis na Home:',
+            'Erro ao carregar imóveis na página inicial:',
             erro
         );
+
     }
 }
+
 
 // =====================================================
 // CARREGAR DETALHES DO IMÓVEL
@@ -135,152 +238,108 @@ async function carregarDetalhesImovel() {
     const parametros = new URLSearchParams(window.location.search);
     const id = parametros.get('id');
 
-    // Se não existe ID, não estamos na página de detalhes
+    // Se não existe ID, não é a página de detalhes
     if (!id) {
         return;
     }
 
     try {
-        const imoveis = await buscarImoveis();
-        const imovel = imoveis.find(item => item.id == id);
 
+        const imoveis = await buscarImoveis();
+
+        const imovel = imoveis.find(
+            item => String(item.id) === String(id)
+        );
+
+        // Verificar se o imóvel foi encontrado
         if (!imovel) {
             console.log('Imóvel não encontrado.');
             return;
         }
 
+        console.log('Imóvel completo:', imovel);
+
+        // Organizar as fotos recebidas
+        const fotos = normalizarFotos(imovel);
+
+        console.log('Fotos encontradas:', fotos);
+
         // =================================================
         // PEGAR ELEMENTOS DA PÁGINA
         // =================================================
-                            // Preencher dados do imóvel
+
         const tipo = document.getElementById('tipoImovel');
         const titulo = document.getElementById('tituloImovel');
         const descricao = document.getElementById('descricaoImovel');
+
         const quartos = document.getElementById('quartosImovel');
         const banheiros = document.getElementById('banheirosImovel');
         const vagas = document.getElementById('vagasImovel');
+
         const preco = document.getElementById('precoImovel');
+
         const fotoPrincipal = document.getElementById('fotoPrincipal');
         const listaMiniaturas = document.getElementById('listaMiniaturas');
+        console.log('URL da primeira foto:', fotos[0]);
+        console.log('URL resolvida:', resolverCaminhoFoto(fotos[0]));
 
-        if (tipo) tipo.textContent = imovel.tipo || '';
-        if (titulo) titulo.textContent = imovel.titulo || 'Sem título';
-        if (descricao) descricao.textContent = imovel.descricao || 'Descrição não informada';
-        if (quartos) quartos.textContent = imovel.quartos || 0;
-        if (banheiros) banheiros.textContent = imovel.banheiros || 0;
-        if (vagas) vagas.textContent = imovel.vagas || 0;
-        if (preco) preco.textContent = formatarPreco(imovel.preco);
-
-        // Foto principal
-        if (fotoPrincipal) fotoPrincipal.src = caminhoFoto(0);
-
-        // Miniaturas
-        if (listaMiniaturas) {
-        listaMiniaturas.innerHTML = "";
-        for(let i = 0; i < imovel.fotos.length; i++){
-            const img = document.createElement("img");
-            img.src = caminhoFoto(i);
-            listaMiniaturas.appendChild(img);
-        }
-        }
-                            // Foto principal
-        if (fotoPrincipal) fotoPrincipal.src = caminhoFoto(0);
-
-        // Miniaturas
-        if (listaMiniaturas) {
-        listaMiniaturas.innerHTML = "";
-        for(let i = 0; i < imovel.fotos.length; i++){
-            const img = document.createElement("img");
-            img.src = caminhoFoto(i);
-            listaMiniaturas.appendChild(img);
-        }
-        }
         // =================================================
-        // VERIFICAR FOTOS
+        // PREENCHER INFORMAÇÕES DO IMÓVEL
         // =================================================
 
-        if (!imovel.fotos || imovel.fotos.length === 0) {
+        if (tipo) {
+            tipo.textContent = imovel.tipo || '';
+        }
+
+        if (titulo) {
+            titulo.textContent = imovel.titulo || 'Sem título';
+        }
+
+        if (descricao) {
+            descricao.textContent =
+                imovel.descricao || 'Descrição não informada';
+        }
+
+        if (quartos) {
+            quartos.textContent = imovel.quartos || 0;
+        }
+
+        if (banheiros) {
+            banheiros.textContent = imovel.banheiros || 0;
+        }
+
+        if (vagas) {
+            vagas.textContent = imovel.vagas || 0;
+        }
+
+        if (preco) {
+            preco.textContent = formatarPreco(imovel.preco);
+        }
+
+        // =================================================
+        // VERIFICAR SE EXISTEM FOTOS
+        // =================================================
+
+        if (fotos.length === 0) {
+
             console.log('Este imóvel não possui fotos.');
+
+            if (fotoPrincipal) {
+                fotoPrincipal.src = 'img/casa-1.jpg';
+            }
+
+            if (listaMiniaturas) {
+                listaMiniaturas.innerHTML = '';
+            }
+
             return;
         }
 
         // =================================================
-        // VARIÁVEIS E FUNÇÕES DA GALERIA
+        // VARIÁVEIS DA GALERIA
         // =================================================
 
         let indiceFotoAtual = 0;
-
-        function caminhoFoto(indice) {
-            const foto = imovel?.fotos?.[indice];
-
-            if (!foto) {
-                return '';
-            }
-
-            if (foto.startsWith('http')) {
-                return foto;
-            }
-
-            return `${API_IMOVEIS_URL}/${foto}`;
-        }
-
-        function mostrarFoto(indice) {
-            indiceFotoAtual = indice;
-
-            if (!fotoPrincipal) {
-                return;
-            }
-
-            fotoPrincipal.src = caminhoFoto(indiceFotoAtual);
-            fotoPrincipal.alt = `${imovel.titulo || 'Imóvel'} - Foto ${indiceFotoAtual + 1}`;
-        }
-
-        // Mostrar a primeira foto inicialmente
-           // ====== AQUI VOCÊ COLA O CÓDIGO DAS MINIATURAS ======
-
-        mostrarFoto(0);
-    
-    if (listaMiniaturas) {
-    listaMiniaturas.innerHTML = '';
-
-    imovel.fotos.forEach((foto, indice) => {
-        const miniatura = document.createElement('img');
-
-        miniatura.src = caminhoFoto(indice);
-        miniatura.alt = `${imovel.titulo || 'Imóvel'} - Foto ${indice + 1}`;
-        miniatura.className = 'miniatura-imovel';
-
-        miniatura.addEventListener('click', () => {
-        mostrarFoto(indice);
-        });
-
-        listaMiniaturas.appendChild(miniatura);
-    });
-    }
-
-
-        // =================================================
-        // CRIAR MINIATURAS
-        // =================================================
-
-        if (listaMiniaturas) {
-            listaMiniaturas.innerHTML = '';
-
-            imovel.fotos.forEach((foto, indice) => {
-                const miniatura = document.createElement('img');
-
-                miniatura.src = caminhoFoto(indice);
-                miniatura.alt = `${imovel.titulo || 'Imóvel'} - Foto ${indice + 1}`;
-                miniatura.className = 'miniatura-imovel';
-
-                miniatura.addEventListener('click', () => {
-                    mostrarFoto(indice);
-                    abrirFotoAmpliada();
-                });
-
-                listaMiniaturas.appendChild(miniatura);
-            });
-        }
 
         // =================================================
         // ELEMENTOS DO MODAL
@@ -288,84 +347,235 @@ async function carregarDetalhesImovel() {
 
         const modalFoto = document.getElementById('modalFoto');
         const fotoZoom = document.getElementById('fotoZoom');
+
         const fecharModal = document.getElementById('fecharModal');
         const fotoAnterior = document.getElementById('fotoAnterior');
         const proximaFoto = document.getElementById('proximaFoto');
 
+        // =================================================
+        // CAMINHO DA FOTO
+        // =================================================
+
+        function caminhoFoto(indice) {
+
+            const foto = fotos[indice];
+
+            if (!foto) {
+                return '';
+            }
+
+            return resolverCaminhoFoto(foto);
+        }
+
+        // =================================================
+        // MOSTRAR FOTO PRINCIPAL
+        // =================================================
+
+        function mostrarFoto(indice) {
+
+            if (!fotos.length) {
+                return;
+            }
+
+            indiceFotoAtual = indice;
+
+            if (fotoPrincipal) {
+
+                fotoPrincipal.src = caminhoFoto(indiceFotoAtual);
+
+                fotoPrincipal.alt =
+                    `${imovel.titulo || 'Imóvel'} - Foto ${indiceFotoAtual + 1}`;
+            }
+
+        }
+
+        // =================================================
+        // ABRIR FOTO AMPLIADA
+        // =================================================
+
         function abrirFotoAmpliada() {
+
             if (!modalFoto || !fotoZoom) {
                 return;
             }
 
             fotoZoom.src = caminhoFoto(indiceFotoAtual);
-            fotoZoom.alt = `${imovel.titulo || 'Imóvel'} - Foto ${indiceFotoAtual + 1}`;
+
+            fotoZoom.alt =
+                `${imovel.titulo || 'Imóvel'} - Foto ${indiceFotoAtual + 1}`;
 
             modalFoto.classList.add('ativo');
+
             document.body.style.overflow = 'hidden';
         }
 
-        // ABRIR FOTO AMPLIADA AO CLICAR NA PRINCIPAL
-        if (fotoPrincipal && modalFoto && fotoZoom) {
-            fotoPrincipal.addEventListener('click', () => {
-                abrirFotoAmpliada();
+        // =================================================
+        // CRIAR MINIATURAS
+        // =================================================
+
+        if (listaMiniaturas) {
+
+            listaMiniaturas.innerHTML = '';
+
+            fotos.forEach((foto, indice) => {
+
+                const miniatura = document.createElement('img');
+
+                miniatura.src = caminhoFoto(indice);
+
+                miniatura.alt =
+                    `${imovel.titulo || 'Imóvel'} - Foto ${indice + 1}`;
+
+                miniatura.className = 'miniatura-imovel';
+
+                miniatura.addEventListener('click', () => {
+
+                    mostrarFoto(indice);
+
+                });
+
+                listaMiniaturas.appendChild(miniatura);
+
             });
+
         }
 
-        // FECHAR MODAL
+        // Mostrar a primeira foto
+        mostrarFoto(0);
+
+        // =================================================
+        // CLICAR NA FOTO PRINCIPAL
+        // =================================================
+
+        if (fotoPrincipal && modalFoto && fotoZoom) {
+
+            fotoPrincipal.addEventListener('click', () => {
+
+                abrirFotoAmpliada();
+
+            });
+
+        }
+
+        // =================================================
+        // FECHAR FOTO AMPLIADA
+        // =================================================
+
         function fecharZoom() {
+
             if (modalFoto) {
+
                 modalFoto.classList.remove('ativo');
+
                 document.body.style.overflow = '';
+
             }
+
         }
 
         if (fecharModal) {
+
             fecharModal.addEventListener('click', fecharZoom);
+
         }
 
         if (modalFoto) {
+
             modalFoto.addEventListener('click', evento => {
+
                 if (evento.target === modalFoto) {
                     fecharZoom();
                 }
+
             });
+
         }
 
+        // =================================================
         // FOTO ANTERIOR
+        // =================================================
+
         if (fotoAnterior) {
+
             fotoAnterior.addEventListener('click', evento => {
+
                 evento.stopPropagation();
 
                 indiceFotoAtual--;
 
                 if (indiceFotoAtual < 0) {
-                    indiceFotoAtual = imovel.fotos.length - 1;
+                    indiceFotoAtual = fotos.length - 1;
                 }
 
                 if (fotoZoom) {
                     fotoZoom.src = caminhoFoto(indiceFotoAtual);
                 }
+
+                mostrarFoto(indiceFotoAtual);
+
             });
+
         }
 
+        // =================================================
         // PRÓXIMA FOTO
+        // =================================================
+
         if (proximaFoto) {
+
             proximaFoto.addEventListener('click', evento => {
+
                 evento.stopPropagation();
 
                 indiceFotoAtual++;
 
-                if (indiceFotoAtual >= imovel.fotos.length) {
+                if (indiceFotoAtual >= fotos.length) {
                     indiceFotoAtual = 0;
                 }
 
                 if (fotoZoom) {
                     fotoZoom.src = caminhoFoto(indiceFotoAtual);
                 }
+
+                mostrarFoto(indiceFotoAtual);
+
             });
+
         }
 
     } catch (erro) {
-        console.error('Erro ao carregar detalhes do imóvel:', erro);
+
+        console.error(
+            'Erro ao carregar detalhes do imóvel:',
+            erro
+        );
+
     }
+
+}
+
+
+// =====================================================
+// INICIAR AS FUNÇÕES NAS PÁGINAS
+// =====================================================
+
+function iniciarSiteImoveis() {
+
+    carregarImoveisHome();
+
+    carregarDetalhesImovel();
+
+}
+
+if (document.readyState === 'loading') {
+
+    document.addEventListener(
+        'DOMContentLoaded',
+        iniciarSiteImoveis
+    );
+
+} else {
+
+    iniciarSiteImoveis();
+
 }
