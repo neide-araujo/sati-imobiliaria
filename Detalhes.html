@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalhes do Imóvel</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav class="menu">
+            <ul>
+                <li><a href="index.html">Início</a></li>
+                <li><a href="imoveis.html">Imóveis</a></li>
+                <li><a href="sobre.html">Sobre</a></li>
+            </ul>
+        </nav>
+    </header>
+
+<main class="detalhes-imovel">
+    <section class="galeria-imovel">
+        <img id="fotoPrincipal" class="foto-principal-imovel" src="" alt="Foto do imóvel">
+        <div id="listaMiniaturas" class="miniaturas-imovel"></div>
+    </section>
+
+    <section class="informacoes-imovel">
+        <span id="tipoImovel"></span>
+        <h1 id="tituloImovel"></h1>
+        <p id="descricaoImovel"></p>
+        <div class="detalhes">
+            <span>Quartos: <strong id="quartosImovel">0</strong></span>
+            <span>Banheiros: <strong id="banheirosImovel">0</strong></span>
+            <span>Vagas: <strong id="vagasImovel">0</strong></span>
+        </div>
+        <h2 id="precoImovel" class="valor">Consulte o valor</h2>
+        <a href="index.html#contato" class="botao-interesse">Tenho interesse</a>
+        <a href="index.html#imoveis" class="voltar-imoveis">← Voltar para imóveis</a>
+    </section>
+</main>
+
+<script src="imoveis.js"></script>
+<script src="contatos.js"></script>
+</body>
+</html>
