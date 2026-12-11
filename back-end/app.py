@@ -14,16 +14,9 @@ import requests
 # ====================================================
 load_dotenv(override=False)
 
-
 app = Flask(__name__)
 CORS(app)
-
-# 🔒 CHAVE SECRETA DA SESSÃO — MUITO IMPORTANTE!
-app.secret_key = os.getenv("SECRET_KEY", "mude_para_uma_chave_secreta_segura_no_env")
-
-# 👤 DADOS DE ACESSO DO MARCOS — lidos do arquivo .env
-USUARIO_ADMIN = os.getenv("ADMIN_USUARIO", "marcos")
-SENHA_ADMIN = os.getenv("ADMIN_SENHA", "")
+app.secret_key = 'sati-imobiliaria-2026'   # ← COLOCA AQUI!
 
 
 # Configuração do Cloudinary para armazenar as novas fotos
