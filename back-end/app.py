@@ -97,16 +97,16 @@ def arquivo_permitido(nome):
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
-        usuario = request.form.get('usuario', '')
-        senha = request.form.get('senha', '')
-        
-        if usuario == USUARIO_ADMIN and senha == SENHA_ADMIN:
-            session['logado'] = True
-            return redirect('/dashboard')
-        
-        return render_template('login.html', erro="Usuário ou senha incorretos!")
+     email = request.form.get('email', '')
+    senha = request.form.get('senha', '')
     
-    return render_template('login.html')
+    if email == 'marcosclmoscoso@hotmail.com' and senha == 'Moscoso123':
+        session['logado'] = True
+        return redirect('/dashboard')
+    
+    return render_template('login.html', erro="E-mail ou senha incorretos!")
+
+
 
 
 @app.route('/sair')

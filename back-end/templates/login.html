@@ -80,19 +80,20 @@
   </style>
 </head>
 <body>
-
+  <form action="/login" method="post">
   <div class="caixa">
     <h2>🔐 Entrar</h2>
     
-    <input type="email" id="email" placeholder="Digite seu e-mail">
-    <input type="password" id="senha" placeholder="Digite sua senha">
+     <input type="email" id="email" name="email" placeholder="Digite seu e-mail" required>
+     <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required>
     
     <label class="checkbox-container">
       <input type="checkbox" id="mostrarSenha">
       Mostrar senha
     </label>
     
-    <button onclick="entrar()">Entrar</button>
+    <button type="submit">Entrar</button>
+    </form>
   </div>
 
 <script>
@@ -107,22 +108,7 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 });
 
-function entrar() {
-  const email = document.getElementById('email').value.trim();
-  const senha = document.getElementById('senha').value;
   
-  
-const emailCorreto = 'marcosclmoscoso@hotmail.com';
-const senhaCorreta = 'Moscoso123'; 
-
-
-  if (email === emailCorreto && senha === senhaCorreta) {
-    alert('✅ Login correto! Bem-vindo, Admin!');
-    window.location.href = '/dashboard';
-  } else {
-    alert('❌ E-mail ou senha incorretos!');
-  }
-}
 </script>
 
 </body>
