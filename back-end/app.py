@@ -130,7 +130,7 @@ def pagina_cadastrar_imovel():
     return render_template('cadastrar-imovel.html')
 
 
-@app.route('/leads-painel')
+@app.route('/leads')
 def pagina_leads():
     if not esta_logado():
         return redirect('/login')
