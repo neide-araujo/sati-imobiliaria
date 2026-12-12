@@ -113,6 +113,8 @@ def sair():
 # ====================================================
 # 🛡️ ROTAS PROTEGIDAS — PÁGINAS HTML DO ADMIN
 # ====================================================
+def esta_logado():
+    return session.get('logado', False)
 
 @app.route('/dashboard')
 def pagina_dashboard():
