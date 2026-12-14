@@ -440,7 +440,7 @@
     formulario.reset();
 
     // Voltar para o Dashboard
-    window.location.href = 'dashboard.html';
+    window.location.href = '/dashboard';
                                                                     
 
     /* ====================================================
