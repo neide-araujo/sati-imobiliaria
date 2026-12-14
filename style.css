@@ -1603,31 +1603,23 @@ footer p {
    MODAL DE ZOOM
 
 ========================================================= */
+
 .modal-foto {
-
-    display: none !important;
-
+    display: none;
     position: fixed;
-
     inset: 0;
-
     z-index: 9999;
-
     align-items: center;
-
     justify-content: center;
-
     padding: 20px;
-
     background: rgba(0, 0, 0, 0.96);
-
 }
+
 /* Exibe o modal quando ativado pelo JavaScript */
-.modal-foto {
-
-    display: none !important;
-
+.modal-foto.ativo {
+    display: flex;
 }
+
 .modal-foto.ativo {
 
     display: flex !important;

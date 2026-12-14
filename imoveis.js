@@ -269,7 +269,30 @@ async function carregarDetalhesImovel() {
             });
         }
 
-    } catch (erro) {5
+   // PASSAR PARA A FOTO ANTERIOR
+   if (fotoAnterior) {
+    fotoAnterior.addEventListener('click', () => {
+        const novoIndice =
+            (indiceFotoAtual - 1 + fotos.length) % fotos.length;
+
+        mostrarFoto(novoIndice);
+        fotoZoom.src = caminhoFoto(indiceFotoAtual);
+    });
+}
+
+   // PASSAR PARA A PRÓXIMA FOTO
+  if (proximaFoto) {
+    proximaFoto.addEventListener('click', () => {
+        const novoIndice =
+            (indiceFotoAtual + 1) % fotos.length;
+
+        mostrarFoto(novoIndice);
+        fotoZoom.src = caminhoFoto(indiceFotoAtual);
+    });
+}
+
+
+    } catch (erro) {
         console.error('Erro ao carregar detalhes do imóvel:', erro);
     }
 }

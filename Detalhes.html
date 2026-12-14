@@ -10,6 +10,7 @@
     <header>
         <nav class="menu">
             <ul>
+                <li><a href="Detalhes.html">Detalhes</a></li>
                 <li><a href="index.html">Início</a></li>
                 <li><a href="imoveis.html">Imóveis</a></li>
                 <li><a href="sobre.html">Sobre</a></li>
@@ -37,6 +38,26 @@
         <a href="index.html#imoveis" class="voltar-imoveis">← Voltar para imóveis</a>
     </section>
 </main>
+   
+<!-- MODAL PARA AMPLIAR AS FOTOS -->
+<div id="modalFoto" class="modal-foto">
+
+    <button id="fecharModal" class="fechar-modal" type="button">
+        &times;
+    </button>
+
+    <button id="fotoAnterior" class="foto-anterior" type="button">
+        &#10094;
+    </button>
+
+    <img id="fotoZoom" src="" alt="Foto ampliada do imóvel">
+
+    <button id="proximaFoto" class="proxima-foto" type="button">
+        &#10095;
+    </button>
+
+</div>
+
 
 <script src="imoveis.js"></script>
 <script src="contatos.js"></script>
