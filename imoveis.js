@@ -220,8 +220,52 @@ async function carregarDetalhesImovel() {
         if (elBanheiros) elBanheiros.textContent = imovel.banheiros || 0;
         if (elVagas) elVagas.textContent = imovel.vagas || 0;
         if (elPreco) elPreco.textContent = formatarPreco(imovel.preco);
+        // =====================================================
+// NARRAÇÃO DA DESCRIÇÃO DO IMÓVEL
+// =====================================================
 
+const botaoOuvir = document.getElementById('ouvirDescricao');
+const botaoParar = document.getElementById('pararDescricao');
+
+if (botaoOuvir) {
+    botaoOuvir.addEventListener('click', () => {
+
+        if (!('speechSynthesis' in window)) {
+            alert('Seu navegador não oferece suporte à narração.');
+            return;
+        }
+
+        // Interrompe uma narração anterior
+        window.speechSynthesis.cancel();
+
+        const texto = `
+            Imóvel: ${imovel.titulo || 'Não informado'}.
+            Tipo: ${imovel.tipo || 'Não informado'}.
+            Descrição: ${imovel.descricao || 'Entre em contato para mais informações.'}.
+            Quartos: ${imovel.quartos || 0}.
+            Banheiros: ${imovel.banheiros || 0}.
+            Vagas: ${imovel.vagas || 0}.
+            Preço: ${elPreco ? elPreco.textContent : 'Consulte o valor'}.
+        `;
+
+        const fala = new SpeechSynthesisUtterance(texto);
+
+        fala.lang = 'pt-BR';
+        fala.rate = 0.95;
+        fala.pitch = 1;
+
+        window.speechSynthesis.speak(fala);
+    });
+}
+
+if (botaoParar) {
+    botaoParar.addEventListener('click', () => {
+        window.speechSynthesis.cancel();
+    });
+}
+        
         const fotos = normalizarFotos(imovel);
+
 
         function caminhoFoto(indice) {
             const foto = fotos[indice];
