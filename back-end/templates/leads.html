@@ -158,6 +158,8 @@
        
        const API_URL = 'https://sati-imobiliaria-3.onrender.com';
 
+    
+
         async function carregarLeads() {
             const lista = document.getElementById('listaLeads');
             const total = document.getElementById('totalLeads');
@@ -166,7 +168,14 @@
             status.textContent = 'Carregando contatos...';
 
             try {
-                const resposta = await fetch(`${API_URL}/leads`);
+            
+                const resposta = await fetch(`${API_URL}/api/leads`);
+
+    
+
+                if (!resposta.ok) {
+                    throw new Error('Não foi possível consultar os contatos.');
+                }
 
                 if (!resposta.ok) {
                     throw new Error('Não foi possível consultar os contatos.');
