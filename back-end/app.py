@@ -559,9 +559,9 @@ def cadastrar_lead():
 # ====================================================
 # LISTAR LEADS — 🔒 PROTEGIDA POR LOGIN
 # ====================================================
-
-@app.route('/leads', methods=['GET'])
+@app.route('/api/leads', methods=['GET'])
 def listar_leads():
+
     # ⚠️ Verifica se é uma requisição do navegador (página) ou da API
     # Se vier do navegador sem estar logado, manda pro login
     if request.headers.get('Accept', '').find('text/html') != -1:
