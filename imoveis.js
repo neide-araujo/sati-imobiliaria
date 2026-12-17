@@ -306,21 +306,16 @@ if (botaoParar) {
             });
         }
 
-        if (fecharModal && modalFoto) {
-            fecharModal.addEventListener('click', () => {
-                modalFoto.classList.remove('ativo');
-                document.body.style.overflow = '';
-            });
-        }
+       .modal-foto {
 
    // PASSAR PARA A FOTO ANTERIOR
    if (fotoAnterior) {
     fotoAnterior.addEventListener('click', () => {
         const novoIndice =
             (indiceFotoAtual - 1 + fotos.length) % fotos.length;
-
         mostrarFoto(novoIndice);
-        fotoZoom.src = caminhoFoto(indiceFotoAtual);
+    fotoZoom.src = caminhoFoto(novoIndice);
+    
     });
 }
 
@@ -343,11 +338,12 @@ if (botaoParar) {
      
 
 
+
 // =====================================================
 // INICIAR AS FUNÇÕES NAS PÁGINAS
 // =====================================================
 
-function iniciarSiteImoveis() {
+   function    iniciarSiteImoveis() {
     console.log('INICIANDO SITE SATI');
     carregarImoveisHome();
     carregarDetalhesImovel();
@@ -358,3 +354,7 @@ if (document.readyState === 'loading') {
 } else {
     iniciarSiteImoveis();
 }
+}
+
+
+

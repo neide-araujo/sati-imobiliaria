@@ -709,7 +709,8 @@ select {
     background: #111111;
     display: block;
     border-radius: 14px;
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.20);
+    
     cursor: zoom-in;
 }
 
@@ -725,18 +726,24 @@ select {
     box-sizing: border-box;
 }
 
+
 .miniaturas-imovel img {
     width: 110px;
     height: 80px;
     min-width: 110px;
     flex: 0 0 110px;
-    object-fit: cover; /* Recorta levemente para preencher a miniatura perfeitamente */
+    object-fit: cover;
     display: block;
     border-radius: 6px;
     cursor: pointer;
     border: 2px solid transparent;
     transition: 0.3s ease;
+
+    opacity: 1;
+    filter: none;
+    box-shadow: none;
 }
+
 
 .miniaturas-imovel img:hover {
     border-color: #d4af37;
@@ -1604,6 +1611,7 @@ footer p {
 
 ========================================================= */
 
+ /* MODAL PARA AMPLIAR AS FOTOS */
 .modal-foto {
     display: none;
     position: fixed;
@@ -1612,38 +1620,61 @@ footer p {
     align-items: center;
     justify-content: center;
     padding: 20px;
-    background: rgba(0, 0, 0, 0.96);
+    background: rgba(0, 0, 0, 0.99);
+    
 }
 
-/* Exibe o modal quando ativado pelo JavaScript */
+/* ABRIR MODAL */
 .modal-foto.ativo {
     display: flex;
 }
 
-.modal-foto.ativo {
-
-    display: flex !important;
-
-}
-/* Foto ampliada */
+/* FOTO AMPLIADA */
 #fotoZoom {
-
     display: block;
-
-    max-width: 94vw;
-
-    max-height: 90vh;
-
+    max-width: 90vw;
+    max-height: 85vh;
     width: auto;
-
     height: auto;
-
     object-fit: contain;
-
     border: 1px solid #d4af37;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+}
 
-    border-radius: 6px;
+/* FECHAR MODAL */
+.fechar-modal {
+    position: absolute;
+    top: 15px;
+    right: 25px;
+    z-index: 10001;
+    background: transparent;
+    border: none;
+    color: #d4af37;
+    font-size: 42px;
+    cursor: pointer;
+}
 
+/* SETAS DA GALERIA */
+.foto-anterior,
+.proxima-foto {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10001;
+    background: transparent;
+    border: none;
+    color: #d4af37;
+    font-size: 38px;
+    cursor: pointer;
+}
+
+.foto-anterior {
+    left: 20px;
+}
+
+.proxima-foto {
+    right: 20px;
 }
 /* Botão de fechar */
 .fechar-modal {
@@ -1667,59 +1698,7 @@ footer p {
     cursor: pointer;
 
 }
-/* Setas para trocar de foto */
-.seta-foto {
 
-    position: absolute;
-
-    top: 50%;
-
-    z-index: 10001;
-
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
-
-    width: 45px;
-
-    height: 45px;
-
-    transform: translateY(-50%);
-
-    background: rgba(0, 0, 0, 0.7);
-
-    border: 1px solid #d4af37;
-
-    border-radius: 50%;
-
-    color: #d4af37;
-
-    font-size: 24px;
-
-    cursor: pointer;
-
-}
-.seta-foto.esquerda {
-
-    left: 20px;
-
-}
-.seta-foto.direita {
-
-    right: 20px;
-
-}
-.fechar-modal:hover,
-
-.seta-foto:hover {
-
-    color: #f0c84b;
-
-    border-color: #f0c84b;
-
-}
 /* =========================================================
 
    RESPONSIVIDADE - CELULAR
@@ -1931,13 +1910,18 @@ footer p {
 
     }
 
-    .miniaturas-imovel img {
+    
+.miniaturas-imovel img {
+    width: 70px;
+    height: 55px;
+    min-width: 70px;
+    flex-shrink: 0;
+    object-fit: cover;
+    opacity: 1;
+    filter: none;
+    box-shadow: none;
+}
 
-        width: 70px;
-
-        height: 55px;
-
-    }
 
     .imagem-detalhe img {
 
@@ -2391,4 +2375,47 @@ footer p {
     .rodape-sobre p {
         overflow-wrap: anywhere;
     }
+}
+/* MODAL PARA AMPLIAR AS FOTOS */
+.modal-foto {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.95);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-foto.ativo {
+    display: flex;
+}
+
+.modal-foto img {
+    max-width: 90%;
+    max-height: 85vh;
+    object-fit: contain;
+}
+
+.modal-foto button {
+    position: absolute;
+    background: transparent;
+    color: white;
+    border: none;
+    font-size: 32px;
+    cursor: pointer;
+}
+
+.fechar-modal {
+    top: 20px;
+    right: 25px;
+}
+
+.foto-anterior {
+    left: 20px;
+}
+
+.proxima-foto {
+    right: 20px;
 }

@@ -18,43 +18,81 @@
         </nav>
     </header>
 
+
 <main class="detalhes-imovel">
+
+    <!-- GALERIA DE FOTOS -->
     <section class="galeria-imovel">
-        <img id="fotoPrincipal" class="foto-principal-imovel" src="" alt="Foto do imóvel">
-        <div id="listaMiniaturas" class="miniaturas-imovel"></div>
-    </section>
 
-    <section class="informacoes-imovel">
-        <span id="tipoImovel"></span>
-        <h1 id="tituloImovel"></h1>
-        <p id="descricaoImovel"></p>
-        <section class="informacoes-imovel">
-    <span id="tipoImovel"></span>
-    <h1 id="tituloImovel"></h1>
-    <p id="descricaoImovel"></p>
+        <img
+            id="fotoPrincipal"
+            class="foto-principal-imovel"
+            src=""
+            alt="Foto do imóvel"
+        >
 
-    <button id="ouvirDescricao" type="button">
-        🔊 Ouvir descrição do imóvel
-    </button>
-
-    <button id="pararDescricao" type="button">
-        ⏹ Parar narração
-    </button>
-
-    
-        <div class="detalhes">
-            <span>Quartos: <strong id="quartosImovel">0</strong></span>
-            <span>Banheiros: <strong id="banheirosImovel">0</strong></span>
-            <span>Vagas: <strong id="vagasImovel">0</strong></span>
+        <div
+            id="listaMiniaturas"
+            class="miniaturas-imovel">
         </div>
-        <h2 id="precoImovel" class="valor">Consulte o valor</h2>
-        <a href="index.html#contato" class="botao-interesse">Tenho interesse</a>
-        <a href="index.html#imoveis" class="voltar-imoveis">← Voltar para imóveis</a>
+
     </section>
+
+    <!-- INFORMAÇÕES DO IMÓVEL -->
+    <section class="informacoes-imovel">
+
+        <span id="tipoImovel"></span>
+
+        <h1 id="tituloImovel"></h1>
+
+        <p id="descricaoImovel"></p>
+
+        <button id="ouvirDescricao" type="button">
+            🔊 Ouvir descrição do imóvel
+        </button>
+
+        <button id="pararDescricao" type="button">
+            ⏹ Parar narração
+        </button>
+
+        <div class="detalhes">
+
+            <span>
+                Quartos:
+                <strong id="quartosImovel">0</strong>
+            </span>
+
+            <span>
+                Banheiros:
+                <strong id="banheirosImovel">0</strong>
+            </span>
+
+            <span>
+                Vagas:
+                <strong id="vagasImovel">0</strong>
+            </span>
+
+        </div>
+
+        <h2 id="precoImovel" class="valor">
+            Consulte o valor
+        </h2>
+
+        <a href="index.html#contato" class="botao-interesse">
+            Tenho interesse
+        </a>
+
+        <a href="index.html#imoveis" class="voltar-imoveis">
+            ← Voltar para imóveis
+        </a>
+
+    </section>
+
 </main>
+
    
-<!-- MODAL PARA AMPLIAR AS FOTOS -->
-<div id="modalFoto" class="  -foto">
+    <!-- MODAL PARA AMPLIAR AS FOTOS -->
+    <div id="modalFoto" class="modal-foto">
 
     <button id="fecharModal" class="fechar-modal" type="button">
         &times;
@@ -73,7 +111,3 @@
 </div>
 
 
-<script src="imoveis.js"></script>
-<script src="contatos.js"></script>
-</body>
-</html>
