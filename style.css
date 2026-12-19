@@ -1,1617 +1,885 @@
 /* =========================================================
-
    RESET / CONFIGURAÇÕES GERAIS
-
 ========================================================= */
 * {
-
     margin: 0;
-
     padding: 0;
-
     box-sizing: border-box;
-
 }
+
 html {
-
     scroll-behavior: smooth;
-
 }
+
 body {
-
     font-family: "Poppins", sans-serif;
-
     background: #0d0d0d;
-
     color: #ffffff;
-
     line-height: 1.6;
-
 }
+
 img {
-
     max-width: 100%;
-
 }
+
 a {
-
     text-decoration: none;
-
 }
+
 button,
-
 input,
-
 textarea,
-
 select {
-
     font-family: "Poppins", sans-serif;
-
 }
-/* =========================================================
 
+/* =========================================================
    CORES PRINCIPAIS
-
    Dourado: #d4af37
-
    Hover: #f0c84b
-
 ========================================================= */
+
 /* =========================================================
-
    CABEÇALHO
-
 ========================================================= */
 .header {
-
     width: 100%;
-
     min-height: 90px;
-
     padding: 12px 5%;
-
     display: flex;
-
     align-items: center;
-
     justify-content: space-between;
-
     background: #0d0d0d;
-
     border-bottom: 1px solid rgba(212, 175, 55, 0.20);
-
     position: relative;
-
     z-index: 100;
-
 }
+
 /* =========================================================
-
    LOGO
-
 ========================================================= */
 .logo {
-
     display: flex;
-
     align-items: center;
-
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 20px;
+    letter-spacing: 1px;
 }
+
+.logo span {
+    color: #d4af37;
+    margin-left: 5px;
+}
+
 .logo img {
-
     width: 270px;
-
     height: auto;
-
     display: block;
-
 }
+
 /* =========================================================
-
    MENU
-
 ========================================================= */
 .menu ul {
-
     display: flex;
-
     align-items: center;
-
     justify-content: center;
-
     gap: 30px;
-
     list-style: none;
-
 }
+
 .menu a {
-
     color: #ffffff;
-
     font-size: 14px;
-
     font-weight: 500;
-
     transition: 0.3s ease;
-
 }
+
 .menu a:hover,
-
 .menu a.ativo {
-
     color: #d4af37;
-
 }
+
 /* =========================================================
-
    HERO / BANNER PRINCIPAL
-
 ========================================================= */
 .hero {
     position: relative;
-
     min-height: 650px;
-
     padding: 80px 5%;
-
     display: grid;
-
-    grid-template-columns: 1fr  0.85fr;
-
+    grid-template-columns: 1fr 0.85fr;
     direction: ltr;
-
     align-items: center;
-
     gap: 60px;
-
     overflow: hidden;
-
-    background:
-
-        linear-gradient(
-
-            90deg,
-
-            #0d0d0d 0%,
-
-            #030405 55%,
-
-            #080b0e 100%
-
-        );
-
+    background: linear-gradient(
+        90deg,
+        #0d0d0d 0%,
+        #030405 55%,
+        #080b0e 100%
+    );
 }
-/* LINHAS DECORATIVAS */
+
 .hero::before {
-
     content: "";
-
     position: absolute;
-
     width: 500px;
-
     height: 500px;
-
     right: -250px;
-
     top: -150px;
-
     border: 1px solid rgba(212, 175, 55, 0.15);
-
     border-radius: 50%;
-
     pointer-events: none;
-
 }
+
 .hero::after {
-
     content: "";
-
     position: absolute;
-
     width: 350px;
-
     height: 350px;
-
     left: -200px;
-
     bottom: -200px;
-
     border: 1px solid rgba(255, 255, 255, 0.06);
-
     border-radius: 50%;
-
     pointer-events: none;
-
 }
-/* =========================================================
 
-   CONTEÚDO DO HERO
-
-========================================================= */
 .hero-conteudo {
-
     max-width: 650px;
-
     position: relative;
-
     z-index: 1;
-
 }
-/* SUBTÍTULO */
+
 .subtitulo {
-
     display: inline-block;
-
     margin-bottom: 20px;
-
     color: #d4af37;
-
     font-size: 13px;
-
     font-weight: 600;
-
     letter-spacing: 3px;
-
 }
-/* TÍTULO */
+
 .hero h1 {
-
     font-size: clamp(45px, 5vw, 72px);
-
     line-height: 1.08;
-
     font-weight: 600;
-
     margin-bottom: 25px;
-
     color: #ffffff;
-
 }
+
 .hero h1 span {
-
     color: #d4af37;
-
 }
-/* TEXTO */
+
 .hero-conteudo p {
-
     max-width: 570px;
-
     color: #ffffff;
-
     font-size: 17px;
-
     line-height: 1.8;
-
     margin-bottom: 35px;
-
 }
+
 /* =========================================================
-
    BOTÕES DO HERO
-
 ========================================================= */
 .hero-botoes {
-
     display: flex;
-
     align-items: center;
-
     gap: 15px;
-
     flex-wrap: wrap;
-
 }
+
 .botao-principal,
-
 .botao-secundario {
-
     display: inline-flex;
-
     justify-content: center;
-
     align-items: center;
-
     min-width: 170px;
-
     padding: 14px 25px;
-
     border-radius: 6px;
-
     font-size: 14px;
-
     font-weight: 600;
-
     text-align: center;
-
     text-decoration: none;
-
     transition: 0.3s ease;
-
 }
-/* BOTÃO DOURADO */
+
 .botao-principal {
-
     background: #d4af37;
-
     color: #111111;
-
-    box-shadow:
-
-        0 8px 25px rgba(212, 175, 55, 0.20);
-
+    box-shadow: 0 8px 25px rgba(212, 175, 55, 0.20);
 }
+
 .botao-principal:hover {
-
     background: #f0c84b;
-
     transform: translateY(-3px);
-
 }
-/* BOTÃO TRANSPARENTE */
+
 .botao-secundario {
-
-    display: inline-flex;
-
-    justify-content: center;
-
-    align-items: center;
-
-    min-width: 170px;
-
-    padding: 14px 25px;
-
     border: 1px solid #d4af37;
-
-    border-radius: 6px;
-
     color: #d4af37;
-
     background: rgba(255, 255, 255, 0.03);
-
-    font-size: 14px;
-
-    font-weight: 600;
-
-    text-align: center;
-
-    text-decoration: none;
-
-    transition: 0.3s ease;
-
-    box-sizing: border-box;
-
 }
-.botao-secundario:hover {
 
+.botao-secundario:hover {
     background: #d4af37;
-
     color: #111111;
-
     transform: translateY(-3px);
-
 }
-.botao-secundario:hover {
 
-    border-color: #d4af37;
-
-    color: #d4af37;
-
-    transform: translateY(-3px);
-
-}
 /* =========================================================
-
    IMAGEM DE DESTAQUE DO HERO
-
 ========================================================= */
-
 .hero-imagem {
-
     position: relative;
-
     border-radius: 18px;
-
     overflow: hidden;
-
 }
+
 .hero-imagem img {
-
     width: 100%;
-
     height: 350px;
-
     object-fit: cover;
-
     display: block;
-
     border-radius: 18px;
-
     box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
-
 }
-.informacoes-imovel {
 
+/* INFO SOBRE A IMAGEM DO HERO (Escopado para não conflitar com detalhes.html) */
+.hero-imagem .informacoes-imovel {
     position: absolute;
-
     left: 20px;
-
     bottom: 20px;
-
     width: fit-content;
-
     max-width: 80%;
-
     padding: 12px 18px;
-
     background: rgba(0, 0, 0, 0.70);
-
     border-radius: 10px;
-
     z-index: 2;
-
     color: #ffffff;
-
 }
-.informacoes-imovel h3 {
 
+.hero-imagem .informacoes-imovel h3 {
     margin: 0 0 8px;
-
     color: #ffffff;
-
 }
-.informacoes-imovel p {
 
+.hero-imagem .informacoes-imovel p {
     margin: 0 0 8px;
-
     color: #ffffff;
-
 }
-.informacoes-imovel strong {
 
+.hero-imagem .informacoes-imovel strong {
     color: #d4af37;
-
 }
-/* Sombra sobre a foto */
-/* INFORMAÇÃO SOBRE A IMAGEM */
+
 .informacao-imovel {
-
     position: absolute;
-
     left: 20px;
-
     right: 20px;
-
     bottom: 20px;
-
     padding: 15px;
-
     background: rgba(13, 13, 13, 0.90);
-
     border-left: 3px solid #d4af37;
-
     border-radius: 12px;
-
     z-index: 10;
-
 }
+
 .informacao-imovel h3 {
-
     color: #ffffff;
-
     font-size: 17px;
-
     margin-bottom: 3px;
-
 }
+
 .informacao-imovel p {
-
     color: #c8c8c8;
-
     font-size: 13px;
-
     margin-bottom: 5px;
-
 }
+
 .informacao-imovel strong {
-
     color: #d4af37;
-
     font-size: 14px;
-
 }
+
 /* =========================================================
-
    SEÇÃO DE IMÓVEIS
-
 ========================================================= */
 .imoveis {
-
     padding: 80px 5% 90px;
-
     background: #111820;
-
 }
-/* =========================================================
 
-   TÍTULO DA SEÇÃO
-
-========================================================= */
 .titulo-secao {
-
     max-width: 700px;
-
     margin: 0 auto 50px;
-
     text-align: center;
-
 }
+
 .titulo-secao span {
-
     display: block;
-
     margin-bottom: 10px;
-
     color: #d4af37;
-
     font-size: 12px;
-
     font-weight: 600;
-
     letter-spacing: 3px;
-
 }
+
 .titulo-secao h2 {
-
     color: #ffffff;
-
     font-size: 38px;
-
     line-height: 1.2;
-
     margin-bottom: 15px;
-
 }
+
 .titulo-secao p {
-
     color: #ffffff;
-
     font-size: 15px;
-
 }
+
 /* =========================================================
-
    CARDS DE IMÓVEIS
-
 ========================================================= */
 .cards-imoveis {
-
     max-width: 1150px;
-
     margin: 0 auto;
-
     display: grid;
-
     grid-template-columns: repeat(2, 1fr);
-
     gap: 30px;
-
 }
-/* CARD */
+
 .card {
-
     overflow: hidden;
-
     background: #16212c;
-
     border: 1px solid rgba(255, 255, 255, 0.05);
-
     border-radius: 12px;
-
-    box-shadow:
-
-        0 10px 20px rgba(0, 0, 0, 0.25);
-
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
     transition: 0.3s ease;
-
 }
+
 .card:hover {
-
     transform: translateY(-5px);
-
-    box-shadow:
-
-        0 15px 35px rgba(0, 0, 0, 0.35);
-
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.35);
 }
-/* =========================================================
 
-   FOTOS DOS CARDS
-
-========================================================= */
 .card img {
-
     width: 100%;
-
-    height: 190px;
-
-    object-fit: contain;
-
+    height: 210px;
+    object-fit: cover;
     display: block;
-
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
 }
-/* CONTEÚDO */
+
 .card-conteudo {
-
     padding: 25px;
-
 }
-/* TIPO DO IMÓVEL */
+
 .tipo-imovel {
-
     display: inline-block;
-
     margin-bottom: 10px;
-
     color: #d4af37;
-
     font-size: 12px;
-
     font-weight: 600;
-
     letter-spacing: 1px;
-
 }
-/* TÍTULO */
+
 .card h3 {
-
     color: #ffffff;
-
     font-size: 22px;
-
     line-height: 1.3;
-
     margin-bottom: 12px;
-
 }
-/* DESCRIÇÃO */
+
 .card p {
-
     color: #ffffff;
-
     font-size: 14px;
-
     line-height: 1.6;
-
     margin-bottom: 20px;
-
 }
 
+.card h4 {
+    color: #d4af37;
+    font-size: 18px;
+    margin-bottom: 18px;
+}
 
+.card .botao {
+    display: block;
+    width: 100%;
+    text-align: center;
+    background: #d4af37;
+    color: #111111;
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.3s ease;
+}
+
+.card .botao:hover {
+    background: #f0c84b;
+    transform: translateY(-2px);
+}
 
 /* =========================================================
-   GALERIA DO IMÓVEL
+   TÍTULO DA PÁGINA DE IMÓVEIS
 ========================================================= */
+.titulo-pagina {
+    padding: 60px 5% 40px;
+    text-align: center;
+    background: #0d0d0d;
+}
 
+.titulo-pagina h2 {
+    color: #ffffff;
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+
+.titulo-pagina h2 span {
+    color: #d4af37;
+}
+
+.titulo-pagina p {
+    color: #ffffff;
+    font-size: 15px;
+}
+
+/* =========================================================
+   PÁGINA DE DETALHES DO IMÓVEL
+========================================================= */
+.detalhes-imovel {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 50px 5%;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.detalhes-imovel .informacoes-imovel {
+    position: static;
+    max-width: 100%;
+    width: 100%;
+    background: #141414;
+    padding: 30px;
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.detalhes-imovel .informacoes-imovel h1 {
+    color: #ffffff;
+    font-size: 32px;
+    line-height: 1.25;
+    margin: 10px 0 15px;
+}
+
+.detalhes-imovel .informacoes-imovel p {
+    color: #d6d6d6;
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.detalhes-imovel #tipoImovel {
+    color: #d4af37;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.detalhes-imovel .detalhes {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 22px 0;
+}
+
+.detalhes-imovel .detalhes span {
+    background: #1e2c3a;
+    padding: 12px 8px;
+    border-radius: 8px;
+    text-align: center;
+    font-size: 13px;
+    color: #e0e0e0;
+}
+
+.detalhes-imovel .detalhes strong {
+    display: block;
+    color: #d4af37;
+    font-size: 16px;
+    margin-top: 4px;
+}
+
+/* GALERIA DO IMÓVEL */
 .galeria-imovel {
     width: 100%;
-    max-width: 600px;
+    max-width: 650px;
     margin: 0 auto;
 }
 
-/* FOTO PRINCIPAL */
 .foto-principal-imovel {
     width: 100%;
-    height: 350px; 
-    object-fit: contain; /* Mantém a proporção inteira da foto sem cortar */
+    height: 380px;
+    object-fit: cover;
     background: #111111;
     display: block;
     border-radius: 14px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.20);
-    
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.50);
     cursor: zoom-in;
 }
 
-/* MINIATURAS */
 .miniaturas-imovel {
     display: flex;
     flex-wrap: nowrap;
     gap: 10px;
-    margin-top: 12px;
+    margin-top: 14px;
     padding: 5px 2px 10px;
     overflow-x: auto;
     width: 100%;
-    box-sizing: border-box;
 }
-
 
 .miniaturas-imovel img {
-    width: 110px;
-    height: 80px;
-    min-width: 110px;
-    flex: 0 0 110px;
+    width: 100px;
+    height: 75px;
+    min-width: 100px;
+    flex: 0 0 100px;
     object-fit: cover;
     display: block;
-    border-radius: 6px;
+    border-radius: 8px;
     cursor: pointer;
     border: 2px solid transparent;
-    transition: 0.3s ease;
-
-    opacity: 1;
-    filter: none;
-    box-shadow: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.40);
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
 }
-
 
 .miniaturas-imovel img:hover {
     border-color: #d4af37;
     transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(212, 175, 55, 0.25);
 }
 
-
-/* =========================================================
-
-   PREÇO
-
-========================================================= */
-.card h4 {
-
-    color: #d4af37;
-
-    font-size: 18px;
-
-    margin-bottom: 18px;
-
-}
-/* =========================================================
-
-   BOTÃO DO CARD
-
-========================================================= */
-.card .botao {
-
-    display: block;
-
-    width: 100%;
-
-    box-sizing: border-box;
-
-    text-align: center;
-
-    background: #d4af37;
-
-    color: #111111;
-
-    padding: 12px;
-
-    border-radius: 8px;
-
-    font-size: 14px;
-
-    font-weight: 600;
-
-    transition: 0.3s ease;
-
-}
-.card .botao:hover {
-
-    background: #f0c84b;
-
-    transform: translateY(-2px);
-
-}
-/* =========================================================
-
-   TÍTULO DA PÁGINA DE IMÓVEIS
-
-========================================================= */
-.titulo-pagina {
-
-    padding: 60px 5% 40px;
-
-    text-align: center;
-
-    background: #0d0d0d;
-
-}
-.titulo-pagina h2 {
-
-    color: #ffffff;
-
-    font-size: 38px;
-
-    margin-bottom: 10px;
-
-}
-.titulo-pagina h2 span {
-
-    color: #d4af37;
-
-}
-.titulo-pagina p {
-
-    color: #ffffff;
-
-    font-size: 15px;
-
-}
-/* =========================================================
-
-   PÁGINA DE DETALHES DO IMÓVEL
-
-========================================================= */
 .informacoes-detalhe {
-
     background: #0a0d0f;
-
     padding: 35px;
-
     border-radius: 14px;
-
-    box-shadow:
-
-        0 10px 30px rgba(0, 0, 0, 0.35);
-
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
+
 .informacoes-detalhe h1 {
-
     color: #ffffff;
-
     font-size: 34px;
-
     line-height: 1.2;
-
     margin: 15px 0;
-
 }
+
 .descricao-detalhe {
-
     color: #ffffff;
-
     font-size: 16px;
-
     line-height: 1.7;
-
 }
-/* =========================================================
 
-   CARACTERÍSTICAS
-
-========================================================= */
 .caracteristicas {
-
     display: grid;
-
     grid-template-columns: repeat(3, 1fr);
-
     gap: 12px;
-
     margin: 30px 0;
-
 }
+
 .caracteristicas div {
-
     background: #1e2c3a;
-
     padding: 15px 8px;
-
     border-radius: 8px;
-
     text-align: center;
-
 }
+
 .caracteristicas strong {
-
     display: block;
-
     color: #ffffff;
-
     font-size: 15px;
-
     margin-bottom: 6px;
-
 }
+
 .caracteristicas span {
-
     color: #ffffff;
-
     font-size: 12px;
-
 }
-/* =========================================================
 
-   VALOR
-
-========================================================= */
 .valor {
-
     color: #d4af37;
-
     font-size: 24px;
-
     margin-bottom: 25px;
-
 }
-/* =========================================================
 
-   BOTÃO TENHO INTERESSE
-
-========================================================= */
 .botao-interesse {
-
     display: block;
-
     width: 100%;
-
-    box-sizing: border-box;
-
     text-align: center;
-
     background: #d4af37;
-
     color: #111111;
-
-    text-decoration: none;
-
     padding: 15px;
-
     border-radius: 8px;
-
     font-weight: 600;
-
     transition: 0.3s;
-
 }
+
 .botao-interesse:hover {
-
     background: #f0c84b;
-
     transform: translateY(-2px);
-
 }
-/* =========================================================
 
-   VOLTAR PARA IMÓVEIS
-
-========================================================= */
 .voltar-imoveis {
-
     display: block;
-
     text-align: center;
-
     color: #ffffff;
-
-    text-decoration: none;
-
     margin-top: 18px;
-
     transition: 0.3s;
-
 }
+
 .voltar-imoveis:hover {
-
     color: #d4af37;
-
-}
-/* =========================================================
-
-   PÁGINA SOBRE
-
-========================================================= */
-.sobre {
-
-    padding: 80px 5% 90px;
-
-    background: #111820;
-
-}
-.sobre > h2 {
-
-    text-align: center;
-
-    color: #ffffff;
-
-    font-size: 38px;
-
-    margin-bottom: 50px;
-
-}
-.sobre > h2::after {
-
-    content: "";
-
-    display: block;
-
-    width: 60px;
-
-    height: 2px;
-
-    margin: 15px auto 0;
-
-    background: #d4af37;
-
-}
-/* CONTEÚDO */
-.sobre-conteudo {
-
-    max-width: 1050px;
-
-    margin: 0 auto;
-
-    display: grid;
-
-    grid-template-columns: 0.8fr 1.2fr;
-
-    gap: 90px;
-
-    align-items: center;
-
-}
-/* FOTO DO CORRETOR */
-.foto-corretor {
-
-    width: 100%;
-
-    max-width: 400px;
-
-    margin: 0 auto;
-
-}
-.foto-corretor img {
-
-    width: 100%;
-
-    max-height: 480px;
-
-    object-fit: cover;
-
-    display: block;
-
-    border-radius: 14px;
-
-    border: 1px solid rgba(212, 175, 55, 0.35);
-
-    box-shadow:
-
-        0 15px 40px rgba(0, 0, 0, 0.35);
-
-}
-/* TEXTO */
-.texto-sobre h3 {
-
-    color: #d4af37;
-
-    font-size: 30px;
-
-    margin-bottom: 20px;
-
-}
-.texto-sobre p {
-
-    color: #ffffff;
-
-    font-size: 15px;
-
-    line-height: 1.8;
-
-    margin-bottom: 18px;
-
-}
-.texto-sobre strong {
-
-    color: #d4af37;
-
 }
 
 /* =========================================================
-
    FORMULÁRIO DE CONTATO
-
 ========================================================= */
-/* Área externa */
 .area-formulario {
-
     min-height: 70vh;
-
     padding: 70px 20px;
-
     display: flex;
-
     justify-content: center;
-
     align-items: center;
-
     background: linear-gradient(135deg, #0d0d0d, #151d25);
-
 }
-/* Cartão do formulário */
+
 .card-formulario {
-
     width: 100%;
-
     max-width: 500px;
-
     margin: 0 auto;
-
     padding: 35px;
-
     background: #0d1114;
-
     border: 1px solid rgba(212, 175, 55, 0.15);
-
     border-radius: 14px;
-
     box-shadow: 0 15px 40px rgba(0, 0, 0, 0.45);
-
 }
-/* Logo */
+
 .marcos-logo {
-
     margin-bottom: 20px;
-
     text-align: center;
-
 }
+
 .marcos-logo img {
-
     width: 190px;
-
     max-width: 80%;
-
     height: auto;
-
 }
-/* Título e descrição */
+
 .card-formulario h2 {
-
     margin-bottom: 6px;
-
     color: #ffffff;
-
     font-size: 28px;
-
     text-align: center;
-
 }
+
 .card-formulario > p {
-
     margin-bottom: 25px;
-
     color: #ffffff;
-
     font-size: 13px;
-
     text-align: center;
-
 }
-/* Espaçamento dos campos */
+
 .campo {
-
     margin-bottom: 16px;
-
 }
+
 .campo label {
-
     display: block;
-
     margin-bottom: 6px;
-
     color: #ffffff;
-
     font-size: 13px;
-
     font-weight: 500;
-
 }
-/* Campos de entrada */
+
 .campo input,
-
 .campo textarea,
-
 .campo select {
-
     width: 100%;
-
     padding: 12px 13px;
-
     border: 1px solid #56606a;
-
     border-radius: 7px;
-
     background: #111111;
-
     color: #ffffff;
-
-    font-family: "Poppins", sans-serif;
-
     font-size: 13px;
-
     outline: none;
-
-    transition: border-color 0.3s ease,
-
-                box-shadow 0.3s ease;
-
-    box-sizing: border-box;
-
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
 }
-/* Destaque ao selecionar um campo */
+
 .campo input:focus,
-
 .campo textarea:focus,
-
 .campo select:focus {
-
     border-color: #d4af37;
-
     box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.12);
-
 }
-/* Texto de orientação */
+
 .campo input::placeholder,
-
 .campo textarea::placeholder {
-
     color: #888888;
-
 }
-/* Mensagem */
+
 .campo textarea {
-
     min-height: 120px;
-
     resize: vertical;
-
 }
-/* Lista de opções */
+
 .campo select {
-
     cursor: pointer;
-
 }
-/* Botão de envio */
+
 .botao-formulario {
-
     width: 100%;
-
     padding: 13px;
-
     border: none;
-
     border-radius: 7px;
-
     background: #d4af37;
-
     color: #111111;
-
-    font-family: "Poppins", sans-serif;
-
     font-size: 14px;
-
     font-weight: 600;
-
     cursor: pointer;
-
-    transition: background 0.3s ease,
-
-                transform 0.3s ease,
-
-                box-shadow 0.3s ease;
-
+    transition: background 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
 }
-/* Efeito ao passar o mouse */
+
 .botao-formulario:hover {
-
     background: #c29c2b;
-
     transform: translateY(-2px);
-
     box-shadow: 0 8px 20px rgba(212, 175, 55, 0.20);
-
 }
+
 .contato {
-
     padding: 80px 5%;
-
-    background:
-
-        linear-gradient(
-
-            135deg,
-
-            #0e1216,
-
-            #0d0d0d
-
-        );
-
+    background: linear-gradient(135deg, #0e1216, #0d0d0d);
     text-align: center;
-
 }
+
 .contato > div {
-
     max-width: 750px;
-
     margin: 0 auto;
-
 }
+
 .contato span {
-
     display: block;
-
     color: #d4af37;
-
     font-size: 12px;
-
     font-weight: 600;
-
     letter-spacing: 3px;
-
     margin-bottom: 12px;
-
 }
+
 .contato h2 {
-
     color: #ffffff;
-
     font-size: 38px;
-
     line-height: 1.2;
-
     margin-bottom: 15px;
-
 }
+
 .contato p {
-
     font-size: 15px;
-
     margin-bottom: 30px;
-
 }
+
 /* =========================================================
-
    REDES SOCIAIS
-
 ========================================================= */
 .redes-sociais {
-
     display: flex;
-
     justify-content: center;
-
     align-items: center;
-
     gap: 12px;
-
     margin-top: 20px;
-
 }
+
 .redes-sociais a,
-
 .social-link {
-
     width: 42px;
-
     height: 42px;
-
     display: flex;
-
     justify-content: center;
-
     align-items: center;
-
     border: 1px solid rgba(212, 175, 55, 0.45);
-
     border-radius: 50%;
-
     color: #d4af37;
-
     font-size: 20px;
-
     font-weight: bold;
-
-    text-decoration: none;
-
     line-height: 1;
-
     transition: 0.3s ease;
-
 }
+
 .redes-sociais a:hover,
-
 .social-link:hover {
-
     background: #d4af37;
-
     color: #111111;
-
     transform: translateY(-3px);
-
 }
+
 .social-link span {
-
     font-size: 20px;
-
     font-weight: bold;
-
     line-height: 1;
-
 }
+
 /* =========================================================
-
    RODAPÉ
-
 ========================================================= */
 footer {
-
     padding: 45px 5% 25px;
-
     text-align: center;
-
     background: #080808;
-
     border-top: 1px solid rgba(212, 175, 55, 0.15);
-
 }
+
 footer h3 {
-
     color: #d4af37;
-
     font-size: 20px;
-
     margin-bottom: 8px;
-
 }
+
 footer p {
-
     color: #ffffff;
-
     font-size: 13px;
-
     margin-bottom: 8px;
-
 }
+
 .footer-conteudo {
-
     max-width: 900px;
-
     margin: 25px auto 0;
-
 }
+
 .lgpd-texto {
-
     color: #858585;
-
     font-size: 11px;
-
     line-height: 1.6;
-
 }
+
 .lgpd-texto strong {
-
     color: #b8a25c;
-
 }
+
 .copyright {
-
     padding-top: 15px;
-
     margin-top: 15px;
-
     border-top: 1px solid rgba(255, 255, 255, 0.07);
-
     color: #666666;
-
     font-size: 11px;
-
-}
-/* =========================================================
-
-   RESPONSIVIDADE - TABLET
-
-========================================================= */
-@media (max-width: 950px) {
-
-    .hero {
-
-        grid-template-columns: 1fr;
-
-        padding-top: 60px;
-
-        padding-bottom: 60px;
-
-    }
-
-    .hero-conteudo {
-
-        max-width: 750px;
-
-        margin: 0 auto;
-
-        text-align: center;
-
-    }
-
-    .hero-conteudo p {
-
-        margin-left: auto;
-
-        margin-right: auto;
-
-    }
-
-    .hero-botoes {
-
-        justify-content: center;
-
-    }
-
-    .hero-imagem {
-
-        margin: 0 auto;
-
-        max-width: 650px;
-
-    }
-
-    .cards-imoveis {
-
-        grid-template-columns: repeat(2, 1fr);
-
-    }
-
-    .detalhes-imovel {
-
-        grid-template-columns: 1fr;
-
-        padding: 60px 5%;
-
-    }
-
-    .imagem-detalhe {
-
-        max-width: 700px;
-
-        margin: 0 auto;
-
-    }
-
-    .informacoes-detalhe {
-
-        max-width: 700px;
-
-        width: 100%;
-
-        margin: 0 auto;
-
-    }
-
-    .sobre-conteudo {
-
-        grid-template-columns: 1fr;
-
-        gap: 40px;
-
-    }
-
-    .foto-corretor {
-
-        max-width: 350px;
-
-    }
-
 }
 
 /* =========================================================
-
-   MODAL DE ZOOM
-
+   MODAL DE ZOOM (UNIFICADO)
 ========================================================= */
-
- /* MODAL PARA AMPLIAR AS FOTOS */
 .modal-foto {
     display: none;
     position: fixed;
@@ -1620,16 +888,13 @@ footer p {
     align-items: center;
     justify-content: center;
     padding: 20px;
-    background: rgba(0, 0, 0, 0.99);
-    
+    background: rgba(0, 0, 0, 0.94);
 }
 
-/* ABRIR MODAL */
 .modal-foto.ativo {
     display: flex;
 }
 
-/* FOTO AMPLIADA */
 #fotoZoom {
     display: block;
     max-width: 90vw;
@@ -1639,10 +904,9 @@ footer p {
     object-fit: contain;
     border: 1px solid #d4af37;
     border-radius: 10px;
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.70);
 }
 
-/* FECHAR MODAL */
 .fechar-modal {
     position: absolute;
     top: 15px;
@@ -1655,18 +919,23 @@ footer p {
     cursor: pointer;
 }
 
-/* SETAS DA GALERIA */
 .foto-anterior,
 .proxima-foto {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
     z-index: 10001;
-    background: transparent;
-    border: none;
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 50%;
+    width: 48px;
+    height: 48px;
     color: #d4af37;
-    font-size: 38px;
+    font-size: 26px;
     cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .foto-anterior {
@@ -1676,454 +945,10 @@ footer p {
 .proxima-foto {
     right: 20px;
 }
-/* Botão de fechar */
-.fechar-modal {
-
-    position: absolute;
-
-    top: 15px;
-
-    right: 25px;
-
-    z-index: 10001;
-
-    background: transparent;
-
-    border: none;
-
-    color: #d4af37;
-
-    font-size: 42px;
-
-    cursor: pointer;
-
-}
 
 /* =========================================================
-
-   RESPONSIVIDADE - CELULAR
-
-========================================================= */
-@media (max-width: 700px) {
-
-    /* CABEÇALHO */
-
-    .header {
-
-        min-height: auto;
-
-        padding: 12px 20px;
-
-        flex-direction: column;
-
-        gap: 15px;
-
-    }
-
-    .logo img {
-
-        width: 145px;
-
-    }
-
-    .menu ul {
-
-        gap: 15px;
-
-        flex-wrap: wrap;
-
-        justify-content: center;
-
-    }
-
-    .menu a {
-
-        font-size: 12px;
-
-    }
-
-    /* HERO */
-
-    .hero {
-
-        padding: 55px 20px;
-
-        gap: 40px;
-
-    }
-
-    .subtitulo {
-
-        font-size: 10px;
-
-        letter-spacing: 2px;
-
-    }
-
-    .hero h1 {
-
-        font-size: 43px;
-
-    }
-
-    .hero-conteudo p {
-
-        font-size: 15px;
-
-        line-height: 1.7;
-
-    }
-
-    .hero-botoes {
-
-        flex-direction: column;
-
-        width: 100%;
-
-    }
-
-    .botao-principal,
-
-    .botao-secundario {
-
-        width: 100%;
-
-        text-align: center;
-
-    }
-
-    .hero-imagem img {
-
-        height: 280px;
-
-    }
-
-    .informacao-imovel {
-
-        left: 12px;
-
-        right: 12px;
-
-        bottom: 12px;
-
-        padding: 12px;
-
-    }
-
-    /* IMÓVEIS */
-
-    .imoveis {
-
-        padding: 55px 20px 65px;
-
-    }
-
-    .titulo-secao {
-
-        margin-bottom: 35px;
-
-    }
-
-    .titulo-secao h2 {
-
-        font-size: 30px;
-
-    }
-
-    .cards-imoveis {
-
-        grid-template-columns: 1fr;
-
-        gap: 25px;
-
-    }
-
-    .card img {
-
-        height: 210px;
-
-    }
-
-    .card-conteudo {
-
-        padding: 20px;
-
-    }
-
-    .card h3 {
-
-        font-size: 20px;
-
-    }
-
-    /* TÍTULO DE PÁGINA */
-
-    .titulo-pagina {
-
-        padding: 45px 20px 30px;
-
-    }
-
-    .titulo-pagina h2 {
-
-        font-size: 30px;
-
-    }
-
-    /* DETALHES DO IMÓVEL */
-
-    .detalhes-imovel {
-
-        padding: 40px 20px;
-
-    }
-
-    .galeria-imovel {
-
-        max-width: 600px;
-
-        width: 100%;
-
-    }
-
-    .foto-principal-imovel {
-
-        width: 100%;
-
-        height: 350px;
-
-        object-fit: cover;
-
-    }
-
-    .miniaturas-imovel {
-
-        justify-content: center;
-
-        flex-direction: row;
-
-        flex-wrap: nowrap;
-
-        gap: 8px;
-
-        overflow-x: auto;
-
-    }
-
-    
-.miniaturas-imovel img {
-    width: 70px;
-    height: 55px;
-    min-width: 70px;
-    flex-shrink: 0;
-    object-fit: cover;
-    opacity: 1;
-    filter: none;
-    box-shadow: none;
-}
-
-
-    .imagem-detalhe img {
-
-        max-height: 300px;
-
-    }
-
-    .informacoes-detalhe {
-
-        padding: 25px 20px;
-
-    }
-
-    .informacoes-detalhe h1 {
-
-        font-size: 28px;
-
-    }
-
-    .descricao-detalhe {
-
-        font-size: 14px;
-
-    }
-
-    .caracteristicas {
-
-        grid-template-columns: 1fr;
-
-        gap: 10px;
-
-        margin: 25px 0;
-
-    }
-
-    .valor {
-
-        font-size: 21px;
-
-    }
-
-    /* SOBRE */
-
-    .sobre {
-
-        padding: 55px 20px 65px;
-
-    }
-
-    .sobre > h2 {
-
-        font-size: 30px;
-
-        margin-bottom: 35px;
-
-    }
-
-    .foto-corretor {
-
-        max-width: 300px;
-
-    }
-
-    .texto-sobre h3 {
-
-        font-size: 25px;
-
-    }
-
-    .texto-sobre p {
-
-        font-size: 14px;
-
-    }
-
-    /* CONTATO DA HOME */
-
-    .contato {
-
-        padding: 60px 20px;
-
-    }
-
-    .contato h2 {
-
-        font-size: 30px;
-
-    }
-
-    /* FORMULÁRIO */
-
-    .area-formulario {
-
-        padding: 45px 15px;
-
-    }
-
-    .card-formulario {
-
-        padding: 25px 20px;
-
-    }
-
-    .marcos-logo img {
-
-        width: 160px;
-
-    }
-
-    .card-formulario h2 {
-
-        font-size: 24px;
-
-    }
-
-    /* REDES SOCIAIS */
-
-    .redes-sociais {
-
-        gap: 10px;
-
-    }
-
-    .redes-sociais a,
-
-    .social-link {
-
-        width: 40px;
-
-        height: 40px;
-
-    }
-
-    /* RODAPÉ */
-
-    footer {
-
-        padding: 35px 20px 20px;
-
-    }
-
-}
-/* =========================================================
-
-   AJUSTES DO MODAL PARA CELULAR
-
-========================================================= */
-@media (max-width: 600px) {
-
-    .modal-foto {
-
-        padding: 10px;
-
-    }
-
-    #fotoZoom {
-
-        max-width: 96vw;
-
-        max-height: 82vh;
-
-    }
-
-    .fechar-modal {
-
-        top: 8px;
-
-        right: 12px;
-
-        font-size: 36px;
-
-    }
-
-    .seta-foto {
-
-        width: 38px;
-
-        height: 38px;
-
-        font-size: 20px;
-
-    }
-
-    .seta-foto.esquerda {
-
-        left: 5px;
-
-    }
-
-    .seta-foto.direita {
-
-        right: 5px;
-
-    }
-
-}
-
-/* ==========================================
    PÁGINA SOBRE - MARCOS MOSCOSO
-   Tema preto e dourado
-========================================== */
-
+========================================================= */
 .pagina-sobre {
     width: min(1120px, 92%);
     margin: 0 auto;
@@ -2162,8 +987,6 @@ footer p {
     line-height: 1.8;
 }
 
-/* Conteúdo em duas colunas */
-
 .sobre-conteudo {
     display: grid;
     grid-template-columns: minmax(280px, 0.85fr) minmax(0, 1.15fr);
@@ -2171,14 +994,13 @@ footer p {
     align-items: start;
 }
 
-/* Foto */
-
 .foto-corretor {
     position: relative;
     overflow: hidden;
     border: 1px solid rgba(212, 175, 55, 0.45);
     border-radius: 8px;
     background: #151515;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
 }
 
 .foto-corretor img {
@@ -2207,8 +1029,6 @@ footer p {
     font-size: 23px;
 }
 
-/* Texto de apresentação */
-
 .texto-sobre h2 {
     margin: 0 0 22px;
     color: #ffffff;
@@ -2226,8 +1046,6 @@ footer p {
 .texto-sobre strong {
     color: #e4c65a;
 }
-
-/* Credenciais profissionais */
 
 .credenciais {
     margin-top: 32px;
@@ -2274,8 +1092,6 @@ footer p {
     font-size: 14px;
 }
 
-/* Missão */
-
 .sobre-missao {
     margin-top: 85px;
     padding: 48px 35px;
@@ -2308,7 +1124,6 @@ footer p {
     background: #d4af37;
     border: 1px solid #d4af37;
     border-radius: 4px;
-    text-decoration: none;
     font-weight: 600;
     transition: background 0.25s, color 0.25s;
 }
@@ -2317,8 +1132,6 @@ footer p {
     color: #d4af37;
     background: transparent;
 }
-
-/* Rodapé */
 
 .rodape-sobre {
     padding: 28px 20px;
@@ -2334,25 +1147,190 @@ footer p {
     line-height: 1.8;
 }
 
+.rodape-sobre a {
+    color: #d4af37;
+}
+
 .rodape-sobre span {
     color: #d4af37;
     margin: 0 6px;
 }
 
-/* Responsividade para celular */
+/* =========================================================
+   RESPONSIVIDADE - TABLET
+========================================================= */
+@media (max-width: 950px) {
+    .hero {
+        grid-template-columns: 1fr;
+        padding-top: 60px;
+        padding-bottom: 60px;
+    }
 
-@media (max-width: 768px) {
+    .hero-conteudo {
+        max-width: 750px;
+        margin: 0 auto;
+        text-align: center;
+    }
+
+    .hero-conteudo p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .hero-botoes {
+        justify-content: center;
+    }
+
+    .hero-imagem {
+        margin: 0 auto;
+        max-width: 650px;
+    }
+
+    .cards-imoveis {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .detalhes-imovel {
+        grid-template-columns: 1fr;
+        padding: 40px 5%;
+    }
+
+    .sobre-conteudo {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .foto-corretor {
+        max-width: 350px;
+        margin: 0 auto;
+    }
+}
+
+/* =========================================================
+   RESPONSIVIDADE - CELULAR
+========================================================= */
+@media (max-width: 700px) {
+    .header {
+        min-height: auto;
+        padding: 12px 20px;
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .logo img {
+        width: 145px;
+    }
+
+    .menu ul {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .menu a {
+        font-size: 12px;
+    }
+
+    .hero {
+        padding: 55px 20px;
+        gap: 40px;
+    }
+
+    .subtitulo {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .hero h1 {
+        font-size: 43px;
+    }
+
+    .hero-conteudo p {
+        font-size: 15px;
+        line-height: 1.7;
+    }
+
+    .hero-botoes {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .botao-principal,
+    .botao-secundario {
+        width: 100%;
+        text-align: center;
+    }
+
+    .hero-imagem img {
+        height: 280px;
+    }
+
+    .imoveis {
+        padding: 55px 20px 65px;
+    }
+
+    .titulo-secao {
+        margin-bottom: 35px;
+    }
+
+    .titulo-secao h2 {
+        font-size: 30px;
+    }
+
+    .cards-imoveis {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .card img {
+        height: 210px;
+    }
+
+    .card-conteudo {
+        padding: 20px;
+    }
+
+    .card h3 {
+        font-size: 20px;
+    }
+
+    .titulo-pagina {
+        padding: 45px 20px 30px;
+    }
+
+    .titulo-pagina h2 {
+        font-size: 30px;
+    }
+
+    .detalhes-imovel {
+        padding: 35px 20px;
+    }
+
+    .foto-principal-imovel {
+        height: 280px;
+    }
+
+    .miniaturas-imovel img {
+        width: 75px;
+        height: 60px;
+        min-width: 75px;
+        flex: 0 0 75px;
+    }
+
+    .detalhes-imovel .detalhes {
+        grid-template-columns: 1fr;
+    }
+
+    .valor {
+        font-size: 21px;
+    }
+
     .pagina-sobre {
         padding: 45px 0 55px;
     }
 
     .sobre-cabecalho {
         margin-bottom: 35px;
-    }
-
-    .sobre-conteudo {
-        grid-template-columns: 1fr;
-        gap: 32px;
     }
 
     .foto-corretor {
@@ -2372,50 +1350,63 @@ footer p {
         padding: 35px 22px;
     }
 
-    .rodape-sobre p {
-        overflow-wrap: anywhere;
+    .contato {
+        padding: 60px 20px;
+    }
+
+    .contato h2 {
+        font-size: 30px;
+    }
+
+    .area-formulario {
+        padding: 45px 15px;
+    }
+
+    .card-formulario {
+        padding: 25px 20px;
+    }
+
+    .marcos-logo img {
+        width: 160px;
+    }
+
+    .card-formulario h2 {
+        font-size: 24px;
+    }
+
+    footer {
+        padding: 35px 20px 20px;
     }
 }
-/* MODAL PARA AMPLIAR AS FOTOS */
-.modal-foto {
-    display: none;
-    position: fixed;
-    z-index: 9999;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.95);
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-}
 
-.modal-foto.ativo {
-    display: flex;
-}
+@media (max-width: 600px) {
+    .modal-foto {
+        padding: 10px;
+    }
 
-.modal-foto img {
-    max-width: 90%;
-    max-height: 85vh;
-    object-fit: contain;
-}
+    #fotoZoom {
+        max-width: 96vw;
+        max-height: 82vh;
+    }
 
-.modal-foto button {
-    position: absolute;
-    background: transparent;
-    color: white;
-    border: none;
-    font-size: 32px;
-    cursor: pointer;
-}
+    .fechar-modal {
+        top: 8px;
+        right: 12px;
+        font-size: 36px;
+    }
 
-.fechar-modal {
-    top: 20px;
-    right: 25px;
-}
+    .foto-anterior,
+    .proxima-foto {
+        width: 40px;
+        height: 40px;
+        font-size: 22px;
+    }
 
-.foto-anterior {
-    left: 20px;
-}
+    .foto-anterior {
+        left: 8px;
+    }
 
-.proxima-foto {
-    right: 20px;
+    .proxima-foto {
+        right: 8px;
+    }
 }

@@ -21,96 +21,101 @@
                 <li><a href="sobre.html">Sobre</a></li>
                 <li><a href="detalhes.html">Detalhes</a></li>
             </ul>
-    </nav>
-</header>
+        </nav>
+    </header>
 
-   
-<main class="detalhes-imovel">
+    <main class="detalhes-imovel">
 
-    <section class="galeria-imovel">
+        <section class="galeria-imovel">
 
-        <img
-            id="fotoPrincipal"
-            class="foto-principal-imovel"
-            src=""
-            alt="Foto do imóvel"
-        >
+            <img
+                id="fotoPrincipal"
+                class="foto-principal-imovel"
+                src=""
+                alt="Foto do imóvel"
+            >
 
-        <div
-            id="listaMiniaturas"
-            class="miniaturas-imovel">
-        </div>
+            <div
+                id="listaMiniaturas"
+                class="miniaturas-imovel">
+            </div>
 
-    </section>
+        </section>
 
-    <section class="informacoes-imovel">
+        <section class="informacoes-imovel">
 
-        <span id="tipoImovel"></span>
+            <span id="tipoImovel"></span>
 
-        <h1 id="tituloImovel"></h1>
+            <h1 id="tituloImovel"></h1>
 
-        <p id="descricaoImovel"></p>
+            <p id="descricaoImovel"></p>
 
-        <div class="detalhes">
+            <div class="detalhes">
 
-            <span>
-                Quartos:
-                <strong id="quartosImovel">0</strong>
-            </span>
+                <span>
+                    Quartos:
+                    <strong id="quartosImovel">0</strong>
+                </span>
 
-            <span>
-                Banheiros:
-                <strong id="banheirosImovel">0</strong>
-            </span>
+                <span>
+                    Banheiros:
+                    <strong id="banheirosImovel">0</strong>
+                </span>
 
-            <span>
-                Vagas:
-                <strong id="vagasImovel">0</strong>
-            </span>
+                <span>
+                    Vagas:
+                    <strong id="vagasImovel">0</strong>
+                </span>
 
-        </div>
+            </div>
 
-        <h2 id="precoImovel" class="valor">
-            Consulte o valor
-        </h2>
+            <h2 id="precoImovel" class="valor">
+                Consulte o valor
+            </h2>
 
-        <a
-            href="index.html#contato"
-            class="botao-interesse">
-            Tenho interesse
-        </a>
+            <a
+                href="index.html#contato"
+                class="botao-interesse">
+                Tenho interesse
+            </a>
 
-        <a
-            href="index.html#imoveis"
-            class="voltar-imoveis">
-            ← Voltar para imóveis
-        </a>
+            <a
+                href="index.html#imoveis"
+                class="voltar-imoveis">
+                ← Voltar para imóveis
+            </a>
 
-    </section>
+        </section>
 
-</main>
+    </main>
 
-<script src="imoveis.js"></script>
-<script src="contatos.js"></script>
+    <!-- MODAL PARA AMPLIAR AS FOTOS -->
+    <div id="modalFoto" class="modal-foto">
+        <button id="fecharModal" class="fechar-modal" type="button">
+            &times;
+        </button>
 
-    
+        <button id="fotoAnterior" class="foto-anterior" type="button">
+            &#10094;
+        </button>
 
+        <img id="fotoZoom" src="" alt="Foto ampliada do imóvel">
 
+        <button id="proximaFoto" class="proxima-foto" type="button">
+            &#10095;
+        </button>
+    </div>
 
-  <!--  ABAIXO DAS FOTOS — COLOCA OS IDs NAS INFOS TAMBÉM! 
-   
-            
- <!- RODAPÉ -->
+    <!-- RODAPÉ -->
     <footer>
 
         <div class="footer-conteudo">
 
             <p>
                 Telefone: (91) 98125-3560
-                E-mail:marcosclmoscoso@hotmail.com
+                E-mail: marcosclmoscoso@hotmail.com
             </p>
 
-            
             <p class="lgpd-texto">
                 🔒 Seus dados estão seguros conosco.
                 Tratamos suas informações pessoais de acordo
@@ -124,6 +129,9 @@
         </div>
 
     </footer>
+
+    <script src="imoveis.js"></script>
+    <script src="contatos.js"></script>
 
 </body>
 

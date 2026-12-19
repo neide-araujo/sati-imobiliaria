@@ -194,17 +194,20 @@ async function carregarDetalhesImovel() {
         return;
     }
 
-    try {
-        const imoveis = await buscarImoveis();
-        const imovel = imoveis.find(item => String(item.id) === String(id));
+  try {
+        const respostaApi = await buscarImoveis();
+        const listaImoveis = Array.isArray(respostaApi)
+            ? respostaApi
+            : (Array.isArray(respostaApi?.imoveis) ? respostaApi.imoveis : []);
+
+        const imovel = listaImoveis.find(item => String(item.id) === String(id));
 
         if (!imovel) {
             console.log('Imóvel não encontrado.');
             return;
         }
-    
 
-        // PREENCHER AS INFORMAÇÕES DO IMÓVEL (IDs corrigidos para bater com o HTML de detalhes)
+        // PREENCHER AS INFORMAÇÕES DO IMÓVEL
         const elTitulo = document.getElementById('tituloImovel');
         const elTipo = document.getElementById('tipoImovel');
         const elDescricao = document.getElementById('descricaoImovel');
@@ -220,52 +223,48 @@ async function carregarDetalhesImovel() {
         if (elBanheiros) elBanheiros.textContent = imovel.banheiros || 0;
         if (elVagas) elVagas.textContent = imovel.vagas || 0;
         if (elPreco) elPreco.textContent = formatarPreco(imovel.preco);
+
         // =====================================================
-// NARRAÇÃO DA DESCRIÇÃO DO IMÓVEL
-// =====================================================
+        // NARRAÇÃO DA DESCRIÇÃO DO IMÓVEL
+        // =====================================================
+        const botaoOuvir = document.getElementById('ouvirDescricao');
+        const botaoParar = document.getElementById('pararDescricao');
 
-const botaoOuvir = document.getElementById('ouvirDescricao');
-const botaoParar = document.getElementById('pararDescricao');
+        if (botaoOuvir) {
+            botaoOuvir.addEventListener('click', () => {
+                if (!('speechSynthesis' in window)) {
+                    alert('Seu navegador não oferece suporte à narração.');
+                    return;
+                }
 
-if (botaoOuvir) {
-    botaoOuvir.addEventListener('click', () => {
+                window.speechSynthesis.cancel();
 
-        if (!('speechSynthesis' in window)) {
-            alert('Seu navegador não oferece suporte à narração.');
-            return;
+                const texto = `
+                    Imóvel: ${imovel.titulo || 'Não informado'}.
+                    Tipo: ${imovel.tipo || 'Não informado'}.
+                    Descrição: ${imovel.descricao || 'Entre em contato para mais informações.'}.
+                    Quartos: ${imovel.quartos || 0}.
+                    Banheiros: ${imovel.banheiros || 0}.
+                    Vagas: ${imovel.vagas || 0}.
+                    Preço: ${elPreco ? elPreco.textContent : 'Consulte o valor'}.
+                `;
+
+                const fala = new SpeechSynthesisUtterance(texto);
+                fala.lang = 'pt-BR';
+                fala.rate = 0.95;
+                fala.pitch = 1;
+
+                window.speechSynthesis.speak(fala);
+            });
         }
 
-        // Interrompe uma narração anterior
-        window.speechSynthesis.cancel();
+        if (botaoParar) {
+            botaoParar.addEventListener('click', () => {
+                window.speechSynthesis.cancel();
+            });
+        }
 
-        const texto = `
-            Imóvel: ${imovel.titulo || 'Não informado'}.
-            Tipo: ${imovel.tipo || 'Não informado'}.
-            Descrição: ${imovel.descricao || 'Entre em contato para mais informações.'}.
-            Quartos: ${imovel.quartos || 0}.
-            Banheiros: ${imovel.banheiros || 0}.
-            Vagas: ${imovel.vagas || 0}.
-            Preço: ${elPreco ? elPreco.textContent : 'Consulte o valor'}.
-        `;
-
-        const fala = new SpeechSynthesisUtterance(texto);
-
-        fala.lang = 'pt-BR';
-        fala.rate = 0.95;
-        fala.pitch = 1;
-
-        window.speechSynthesis.speak(fala);
-    });
-}
-
-if (botaoParar) {
-    botaoParar.addEventListener('click', () => {
-        window.speechSynthesis.cancel();
-    });
-}
-        
         const fotos = normalizarFotos(imovel);
-
 
         function caminhoFoto(indice) {
             const foto = fotos[indice];
@@ -306,55 +305,38 @@ if (botaoParar) {
             });
         }
 
-       .modal-foto {
+        // PASSAR PARA A FOTO ANTERIOR
+        if (fotoAnterior) {
+            fotoAnterior.addEventListener('click', () => {
+                if (!fotos.length) return;
+                const novoIndice = (indiceFotoAtual - 1 + fotos.length) % fotos.length;
+                mostrarFoto(novoIndice);
+                if (fotoZoom) {
+                    fotoZoom.src = caminhoFoto(novoIndice);
+                }
+            });
+        }
 
-   // PASSAR PARA A FOTO ANTERIOR
-   if (fotoAnterior) {
-    fotoAnterior.addEventListener('click', () => {
-        const novoIndice =
-            (indiceFotoAtual - 1 + fotos.length) % fotos.length;
-        mostrarFoto(novoIndice);
-    fotoZoom.src = caminhoFoto(novoIndice);
-    
+        // PASSAR PARA A PRÓXIMA FOTO
+        if (proximaFoto) {
+            proximaFoto.addEventListener('click', () => {
+                if (!fotos.length) return;
+                const novoIndice = (indiceFotoAtual + 1) % fotos.length;
+                mostrarFoto(novoIndice);
+                if (fotoZoom) {
+                    fotoZoom.src = caminhoFoto(novoIndice);
+                }
+            });
+        }
+
+        // FECHAR FOTO AMPLIADA PELO X
+if (fecharModal) {
+    fecharModal.addEventListener('click', () => {
+        modalFoto.classList.remove('ativo');
+        document.body.style.overflow = '';
     });
 }
-
-   // PASSAR PARA A PRÓXIMA FOTO
-  if (proximaFoto) {
-    proximaFoto.addEventListener('click', () => {
-        const novoIndice =
-            (indiceFotoAtual + 1) % fotos.length;
-
-        mostrarFoto(novoIndice);
-        fotoZoom.src = caminhoFoto(indiceFotoAtual);
-    });
-}
-
-
     } catch (erro) {
         console.error('Erro ao carregar detalhes do imóvel:', erro);
     }
 }
-     
-
-
-
-// =====================================================
-// INICIAR AS FUNÇÕES NAS PÁGINAS
-// =====================================================
-
-   function    iniciarSiteImoveis() {
-    console.log('INICIANDO SITE SATI');
-    carregarImoveisHome();
-    carregarDetalhesImovel();
-}
-
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', iniciarSiteImoveis);
-} else {
-    iniciarSiteImoveis();
-}
-}
-
-
-
