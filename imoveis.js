@@ -340,7 +340,46 @@ async function carregarDetalhesImovel() {
         console.error('Erro ao carregar detalhes do imóvel:', erro);                
     }                                                                                                                                                                                                          
 }
-    document.addEventListener('DOMContentLoaded', function () {
+async function carregarListaImoveis() {
+    const lista = document.getElementById('listaImoveis');
+
+    if (!lista) return;
+
+    try {
+        const imoveis = await buscarImoveis();
+
+        lista.innerHTML = '';
+
+        imoveis.forEach(imovel => {
+            const card = document.createElement('article');
+            card.className = 'card-imovel';
+
+            const titulo = document.createElement('h2');
+            titulo.textContent = imovel.titulo;
+
+            const descricao = document.createElement('p');
+            descricao.textContent = imovel.descricao;
+
+            const preco = document.createElement('p');
+            preco.textContent = formatarPreco(imovel.preco);
+
+            const link = document.createElement('a');
+            link.href = `detalhes.html?id=${encodeURIComponent(imovel.id)}`;
+            link.textContent = 'Ver detalhes';
+
+            card.append(titulo, descricao, preco, link);
+            lista.appendChild(card);
+        });
+
+    } catch (erro) {
+        console.error('Erro ao carregar imóveis:', erro);
+        lista.textContent = 'Não foi possível carregar os imóveis.';
+    }
+} 
+
+ 
+   document.addEventListener('DOMContentLoaded', function () {
     carregarImoveisHome();
     carregarDetalhesImovel();
-});            
+    carregarListaImoveis();
+});

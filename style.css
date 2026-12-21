@@ -1410,3 +1410,55 @@ footer p {
         right: 8px;
     }
 }
+/* LISTA DE IMÓVEIS */
+
+.lista-imoveis {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.lista-imoveis h1 {
+    color: #d4af37;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+#listaImoveis {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 20px;
+}
+
+#listaImoveis .card-imovel {
+    background: #171717;
+    border: 1px solid #d4af37;
+    border-radius: 15px;
+    padding: 25px;
+    color: #ffffff;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+}
+
+#listaImoveis .card-imovel h2 {
+    color: #d4af37;
+    margin-bottom: 15px;
+}
+
+#listaImoveis .card-imovel p {
+    margin-bottom: 15px;
+    color: #eeeeee;
+}
+
+#listaImoveis .card-imovel a {
+    display: inline-block;
+    background: #d4af37;
+    color: #0d0d0d;
+    padding: 10px 20px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+#listaImoveis .card-imovel a:hover {
+    background: #f0c84b;
+}
