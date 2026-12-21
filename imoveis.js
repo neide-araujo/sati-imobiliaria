@@ -328,15 +328,19 @@ async function carregarDetalhesImovel() {
                 }
             });
         }
-
-        // FECHAR FOTO AMPLIADA PELO X
-if (fecharModal) {
+                                                                        
+                                                                // FECHAR FOTO AMPLIADA PELO X
+     if (fecharModal) {
     fecharModal.addEventListener('click', () => {
-        modalFoto.classList.remove('ativo');
-        document.body.style.overflow = '';
-    });
+        modalFoto.classList.remove('ativo');                                                                                                                                                                       
+        document.body.style.overflow = '';                                 
+    });                                                                                                                                                                                                   
+}                                                                                                      
+    } catch (erro) {                                                                                                                                                                                     
+        console.error('Erro ao carregar detalhes do imóvel:', erro);                
+    }                                                                                                                                                                                                          
 }
-    } catch (erro) {
-        console.error('Erro ao carregar detalhes do imóvel:', erro);
-    }
-}
+    document.addEventListener('DOMContentLoaded', function () {
+    carregarImoveisHome();
+    carregarDetalhesImovel();
+});            
