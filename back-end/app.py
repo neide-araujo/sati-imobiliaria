@@ -6,6 +6,8 @@ import mysql.connector
 import os
 import uuid
 import requests
+import psycopg2
+from psycopg2.extras import RealDictCursor
 
 
 
@@ -43,25 +45,25 @@ app.config["UPLOAD_FOLDER"] = UPLOAD_FOLDER
 ALLOWED_EXTENSIONS = {
     "png",
     "jpg",
-    "jpeg",
+    "jpeg",   
     "webp"
 }
 
 
 # ====================================================
-# CONEXÃO COM O MYSQL
+# CONEXÃO COM O POSTGRESQL
 # ====================================================
-
-
 def conectar_banco():
-    return mysql.connector.connect(
-        host=os.getenv("DB_HOST"),
-        port=int(os.getenv("DB_PORT", "3306")),
-        user=os.getenv("DB_USER"),
-        password=os.getenv("DB_PASSWORD"),
-        database=os.getenv("DB_NAME"),
-        connection_timeout=15
+    return psycopg2.connect(
+        host=os.getenv("PG_HOST"),
+        port=int(os.getenv("PG_PORT", "5432")),
+        user=os.getenv("PG_USER"),
+        password=os.getenv("PG_PASSWORD"),
+        dbname=os.getenv("PG_DATABASE"),
+        sslmode="require",
+        connect_timeout=15
     )
+
 
 
 # ====================================================
@@ -149,42 +151,48 @@ def inicio():
 
 
 # ====================================================
-# TESTE DO MYSQL
+# TESTE DO POSTGRESQL
 # ====================================================
 
 @app.route("/teste-banco")
 def teste_banco():
+    conexao = None
+    cursor = None
 
     try:
-
         conexao = conectar_banco()
+        cursor = conexao.cursor()
 
-        if conexao.is_connected():
+        cursor.execute("SELECT version()")
+        resultado = cursor.fetchone()
 
-            conexao.close()
+        return jsonify({
+            "mensagem": "PostgreSQL conectado com sucesso!",
+            "versao": resultado[0]
+        })
 
-            return jsonify({
-                "mensagem": "MySQL conectado com sucesso!"
-            })
-
-    except mysql.connector.Error as erro:
-
+    except Exception as erro:
         return jsonify({
             "erro": str(erro)
         }), 500
+
+    finally:
+        if cursor:
+            cursor.close()
+        if conexao:
+            conexao.close()
 
 
 # ====================================================
 # DISPONIBILIZAR FOTOS
 # ====================================================
 
-    @app.route("/uploads/<path:nome_arquivo>")
-    def servir_foto(nome_arquivo):
-
-        return send_from_directory(
-            app.config["UPLOAD_FOLDER"],
-            nome_arquivo
-        )
+@app.route("/uploads/<path:nome_arquivo>")
+def servir_foto(nome_arquivo):
+    return send_from_directory(
+        app.config["UPLOAD_FOLDER"],
+        nome_arquivo
+    )
 
 
 # ====================================================
@@ -239,8 +247,8 @@ def cadastrar_imovel():
             quartos, banheiros, vagas, descricao, destaque
         )
 
-        cursor.execute(sql_imovel, valores_imovel)
-        novo_id = cursor.lastrowid
+        cursor.execute(sql_imovel + " RETURNING id", valores_imovel)
+        novo_id = cursor.fetchone()[0]
 
         # --------------------------------------------
         # FOTOS
@@ -334,9 +342,9 @@ def listar_imoveis():
 
         conexao = conectar_banco()
 
-        cursor = conexao.cursor(
-            dictionary=True
-        )
+        cursor_fotos = conexao.cursor(
+    cursor_factory=RealDictCursor
+)
 
 
         sql = """
@@ -368,8 +376,8 @@ def listar_imoveis():
         # --------------------------------------------
 
         cursor_fotos = conexao.cursor(
-            dictionary=True
-        )
+    cursor_factory=RealDictCursor
+)
 
 
         sql_fotos = """
@@ -404,8 +412,8 @@ def listar_imoveis():
             imoveis
         ), 200
 
-
-    except mysql.connector.Error as erro:
+    except psycopg2.Error as erro:
+    
 
         return jsonify({
             "erro": str(erro)
@@ -474,7 +482,7 @@ def excluir_imovel(imovel_id):
         }), 200
 
 
-    except mysql.connector.Error as erro:
+    except psycopg2.Error as erro:
 
         if conexao:
             conexao.rollback()
@@ -497,6 +505,7 @@ def excluir_imovel(imovel_id):
 # ====================================================
 # RECEBER CONTATOS DO SITE — PÚBLICO
 # ====================================================
+
 
 @app.route('/leads', methods=['POST'])
 def cadastrar_lead():
@@ -540,7 +549,7 @@ def cadastrar_lead():
             'mensagem': 'Contato salvo com sucesso!'
         }), 201
 
-    except Exception as erro:
+    except psycopg2.Error as erro:
         if conexao:
             conexao.rollback()
 
@@ -549,31 +558,35 @@ def cadastrar_lead():
         return jsonify({
             'erro': 'Não foi possível salvar o contato.'
         }), 500
-    
+
     finally:
-            if cursor:
-                cursor.close()
-            if conexao:
-                conexao.close()
+        if cursor:
+            cursor.close()
+        if conexao:
+            conexao.close()
+
 
 # ====================================================
-# LISTAR LEADS — 🔒 PROTEGIDA POR LOGIN
+# LISTAR LEADS — PROTEGIDA POR LOGIN
 # ====================================================
+
 @app.route('/api/leads', methods=['GET'])
 def listar_leads():
 
-    # ⚠️ Verifica se é uma requisição do navegador (página) ou da API
-    # Se vier do navegador sem estar logado, manda pro login
-    if request.headers.get('Accept', '').find('text/html') != -1:
-        if not esta_logado():
-            return redirect('/login')
+    if not esta_logado():
+        return jsonify({
+            "erro": "Acesso não autorizado."
+        }), 401
 
     conexao = None
     cursor = None
 
     try:
         conexao = conectar_banco()
-        cursor = conexao.cursor(dictionary=True)
+
+        cursor = conexao.cursor(
+            cursor_factory=RealDictCursor
+        )
 
         sql = """
             SELECT id, nome, email, telefone, interesse, mensagem
@@ -586,7 +599,7 @@ def listar_leads():
 
         return jsonify(leads), 200
 
-    except mysql.connector.Error as erro:
+    except psycopg2.Error as erro:
         print("Erro ao consultar leads:", erro)
 
         return jsonify({
@@ -599,6 +612,6 @@ def listar_leads():
         if conexao:
             conexao.close()
 
-                
+
 if __name__ == "__main__":
     app.run(debug=True)

@@ -472,8 +472,8 @@
         }
 
         try {
-            const resposta = await fetch(`${API_URL}/api/leads`);
-
+            
+            const resposta = await fetch('/api/leads');
 
             if (!resposta.ok) {
                 throw new Error('Erro ao consultar os leads.');

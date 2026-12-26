@@ -440,7 +440,7 @@
     formulario.reset();
 
     // Voltar para o Dashboard
-    window.location.href = 'dashboard.html';
+    window.location.href = 'dashboard';
                                                                     
 
     /* ====================================================
@@ -463,30 +463,32 @@
     }
 
 
-    async function carregarTotalLeads() {
-        const elemento = document.getElementById('totalLeads');
+     async function carregarTotalLeads() {
+    const elemento = document.getElementById('totalLeads');
 
-        // Se não estiver no Dashboard, não faz nada.
-        if (!elemento) {
-            return;
-        }
-
-        try {
-            const resposta = await fetch(`${API_URL}/leads`);
-
-            if (!resposta.ok) {
-                throw new Error('Erro ao consultar os leads.');
-            }
-
-            const leads = await resposta.json();
-
-            elemento.textContent = leads.length;
-
-        } catch (erro) {
-            console.error('Erro ao carregar total de leads:', erro);
-            elemento.textContent = '—';
-        }
+    if (!elemento) {
+        return;
     }
+
+    try {
+        const resposta = await fetch(`${API_URL}/api/leads`, {
+            credentials: 'include'
+        });
+
+        if (!resposta.ok) {
+            throw new Error('Erro ao consultar os leads.');
+        }
+
+        const leads = await resposta.json();
+
+        elemento.textContent = leads.length;
+
+    } catch (erro) {
+        console.error('Erro ao carregar total de leads:', erro);
+        elemento.textContent = '—';
+    }
+}
+
 
 
 
@@ -522,7 +524,4 @@
 
         }
     );
-    // Dashboard
-
-    carregarDashboard();
-    carregarTotalLeads();
+    

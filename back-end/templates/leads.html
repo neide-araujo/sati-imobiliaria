@@ -168,8 +168,10 @@
             status.textContent = 'Carregando contatos...';
 
             try {
-            
-                const resposta = await fetch(`${API_URL}/api/leads`);
+            const resposta = await fetch(`${API_URL}/api/leads`, {
+                credentials: 'include'
+      });
+                
 
     
 
@@ -177,9 +179,6 @@
                     throw new Error('Não foi possível consultar os contatos.');
                 }
 
-                if (!resposta.ok) {
-                    throw new Error('Não foi possível consultar os contatos.');
-                }
 
                 const leads = await resposta.json();
 
