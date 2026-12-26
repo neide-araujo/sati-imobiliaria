@@ -2,7 +2,6 @@ from flask import Flask, jsonify, request, send_from_directory, render_template,
 from flask_cors import CORS
 from dotenv import load_dotenv
 from werkzeug.utils import secure_filename
-import mysql.connector
 import os
 import uuid
 import requests
@@ -342,10 +341,9 @@ def listar_imoveis():
 
         conexao = conectar_banco()
 
-        cursor_fotos = conexao.cursor(
-    cursor_factory=RealDictCursor
-)
-
+        cursor = conexao.cursor(
+            cursor_factory=RealDictCursor
+        )
 
         sql = """
         SELECT
@@ -365,20 +363,17 @@ def listar_imoveis():
         ORDER BY id DESC
         """
 
-
         cursor.execute(sql)
 
         imoveis = cursor.fetchall()
-
 
         # --------------------------------------------
         # BUSCAR FOTOS
         # --------------------------------------------
 
         cursor_fotos = conexao.cursor(
-    cursor_factory=RealDictCursor
-)
-
+            cursor_factory=RealDictCursor
+        )
 
         sql_fotos = """
         SELECT
@@ -390,7 +385,6 @@ def listar_imoveis():
         ORDER BY id ASC
         """
 
-
         for imovel in imoveis:
 
             cursor_fotos.execute(
@@ -398,27 +392,22 @@ def listar_imoveis():
                 (imovel["id"],)
             )
 
-
             fotos = cursor_fotos.fetchall()
-
 
             imovel["fotos"] = [
                 foto["caminho"]
                 for foto in fotos
             ]
 
-
-        return jsonify(
-            imoveis
-        ), 200
+        return jsonify(imoveis), 200
 
     except psycopg2.Error as erro:
-    
+
+        print("Erro ao listar imóveis:", erro)
 
         return jsonify({
-            "erro": str(erro)
+            "erro": "Não foi possível buscar os imóveis."
         }), 500
-
 
     finally:
 
