@@ -103,8 +103,6 @@ def login():
     return render_template('login.html')
 
 
-
-
 @app.route('/sair')
 def sair():
     session.clear()
@@ -122,6 +120,20 @@ def pagina_dashboard():
     if not esta_logado():
         return redirect('/login')
     return render_template('dashboard.html')
+# ====================================================
+# PÁGINA DE GERENCIAMENTO DE IMÓVEIS
+# ====================================================
+
+@app.route('/gerenciar-imoveis')
+def pagina_gerenciar_imoveis():
+
+    if not esta_logado():
+        return redirect('/login')
+
+    return render_template('gerenciar-imoveis.html')# ====================================================
+# PÁGINA DE GERENCIAMENTO DE IMÓVEIS
+# ==============================================
+
 
 
 @app.route('/cadastrar-imovel')
@@ -600,6 +612,496 @@ def listar_leads():
             cursor.close()
         if conexao:
             conexao.close()
+
+        # ====================================================
+# CONTRATOS — EXIBIR PÁGINA
+# ====================================================
+
+@app.route('/contratos')
+def pagina_contratos():
+
+    if not esta_logado():
+        return redirect('/login')
+
+    return render_template('contratos.html')
+
+
+# ====================================================
+# LISTAR CONTRATOS
+# ====================================================
+
+@app.route('/api/contratos', methods=['GET'])
+def listar_contratos():
+
+    if not esta_logado():
+        return jsonify({
+            "erro": "Acesso não autorizado."
+        }), 401
+
+    conexao = None
+    cursor = None
+
+    try:
+        conexao = conectar_banco()
+
+        cursor = conexao.cursor(
+            cursor_factory=RealDictCursor
+        )
+
+        sql = """
+            SELECT
+                c.id,
+                c.imovel_id,
+                c.cliente_nome,
+                c.cliente_email,
+                c.cliente_telefone,
+                c.tipo,
+                c.valor,
+                c.data_inicio,
+                c.data_fim,
+                c.status,
+                c.observacoes,
+                i.titulo AS imovel_titulo
+            FROM contratos c
+            LEFT JOIN imoveis i
+                ON c.imovel_id = i.id
+            ORDER BY c.id DESC
+        """
+
+        cursor.execute(sql)
+        contratos = cursor.fetchall()
+
+        return jsonify(contratos), 200
+
+    except psycopg2.Error as erro:
+
+        print("Erro ao listar contratos:", erro)
+
+        return jsonify({
+            "erro": "Não foi possível consultar os contratos."
+        }), 500
+
+    finally:
+        if cursor:
+            cursor.close()
+
+        if conexao:
+            conexao.close()
+
+
+# ====================================================
+# CADASTRAR CONTRATO
+# ====================================================
+
+@app.route('/api/contratos', methods=['POST'])
+def cadastrar_contrato():
+
+    if not esta_logado():
+        return jsonify({
+            "erro": "Acesso não autorizado."
+        }), 401
+
+    dados = request.get_json(silent=True) or {}
+
+    cliente_nome = (dados.get('cliente_nome') or '').strip()
+    cliente_email = (dados.get('cliente_email') or '').strip()
+    cliente_telefone = (dados.get('cliente_telefone') or '').strip()
+    tipo = (dados.get('tipo') or '').strip()
+    valor = dados.get('valor')
+    imovel_id = dados.get('imovel_id') or None
+    data_inicio = dados.get('data_inicio') or None
+    data_fim = dados.get('data_fim') or None
+    status = dados.get('status') or 'Pendente'
+    observacoes = (dados.get('observacoes') or '').strip()
+
+    if not cliente_nome or not valor or tipo not in ('Venda', 'Aluguel'):
+        return jsonify({
+            "erro": "Preencha o cliente, o valor e o tipo de contrato."
+        }), 400
+
+    if status not in ('Pendente', 'Ativo', 'Encerrado'):
+        return jsonify({
+            "erro": "Situação do contrato inválida."
+        }), 400
+
+    try:
+        valor = float(valor)
+
+        if valor <= 0:
+            raise ValueError()
+
+        if imovel_id is not None:
+            imovel_id = int(imovel_id)
+
+    except (ValueError, TypeError):
+        return jsonify({
+            "erro": "Informe um valor válido e um imóvel válido."
+        }), 400
+
+    conexao = None
+    cursor = None
+
+    try:
+        conexao = conectar_banco()
+        cursor = conexao.cursor()
+
+        sql = """
+            INSERT INTO contratos (
+                imovel_id,
+                cliente_nome,
+                cliente_email,
+                cliente_telefone,
+                tipo,
+                valor,
+                data_inicio,
+                data_fim,
+                status,
+                observacoes
+            )
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)
+            RETURNING id
+        """
+
+        cursor.execute(sql, (
+            imovel_id,
+            cliente_nome,
+            cliente_email,
+            cliente_telefone,
+            tipo,
+            valor,
+            data_inicio,
+            data_fim,
+            status,
+            observacoes
+        ))
+
+        novo_id = cursor.fetchone()[0]
+
+        conexao.commit()
+
+        return jsonify({
+            "mensagem": "Contrato cadastrado com sucesso!",
+            "id": novo_id
+        }), 201
+
+    except psycopg2.Error as erro:
+
+        if conexao:
+            conexao.rollback()
+
+        print("Erro ao cadastrar contrato:", erro)
+
+        return jsonify({
+            "erro": "Não foi possível cadastrar o contrato."
+        }), 500
+
+    finally:
+        if cursor:
+            cursor.close()
+
+        if conexao:
+            conexao.close()
+
+
+# ====================================================
+# EXCLUIR CONTRATO
+# ====================================================
+
+@app.route('/api/contratos/<int:id>', methods=['DELETE'])
+def excluir_contrato(id):
+
+    if not esta_logado():
+        return jsonify({
+            "erro": "Acesso não autorizado."
+        }), 401
+
+    conexao = None
+    cursor = None
+
+    try:
+        conexao = conectar_banco()
+        cursor = conexao.cursor()
+
+        cursor.execute(
+            "DELETE FROM contratos WHERE id = %s",
+            (id,)
+        )
+
+        if cursor.rowcount == 0:
+            return jsonify({
+                "erro": "Contrato não encontrado."
+            }), 404
+
+        conexao.commit()
+
+        return jsonify({
+            "mensagem": "Contrato excluído com sucesso!"
+        }), 200
+
+    except psycopg2.Error as erro:
+
+        if conexao:
+            conexao.rollback()
+
+        print("Erro ao excluir contrato:", erro)
+
+        return jsonify({
+            "erro": "Não foi possível excluir o contrato."
+        }), 500
+
+    finally:
+        if cursor:
+            cursor.close()
+
+        if conexao:
+            conexao.close() 
+    
+# ====================================================
+# FINANCEIRO — PROTEGIDO POR LOGIN
+# ====================================================
+
+@app.route('/financeiro')
+def pagina_financeiro():
+
+    if not esta_logado():
+        return redirect('/login')
+
+    return render_template('financeiro.html')
+
+
+# ====================================================
+# LISTAR LANÇAMENTOS FINANCEIROS
+# ====================================================
+
+@app.route('/api/financeiro', methods=['GET'])
+def listar_financeiro():
+
+    if not esta_logado():
+        return jsonify({
+            "erro": "Acesso não autorizado."
+        }), 401
+
+    conexao = None
+    cursor = None
+
+    try:
+        conexao = conectar_banco()
+
+        cursor = conexao.cursor(
+            cursor_factory=RealDictCursor
+        )
+
+        sql = """
+            SELECT
+                id,
+                descricao,
+                tipo,
+                categoria,
+                valor,
+                data_vencimento,
+                data_pagamento,
+                status,
+                contrato_id,
+                observacoes
+            FROM financeiro
+            ORDER BY id DESC
+        """
+
+        cursor.execute(sql)
+        lancamentos = cursor.fetchall()
+
+        return jsonify(lancamentos), 200
+
+    except psycopg2.Error as erro:
+
+        print("Erro ao consultar financeiro:", erro)
+
+        return jsonify({
+            "erro": "Não foi possível consultar os lançamentos."
+        }), 500
+
+    finally:
+        if cursor:
+            cursor.close()
+
+        if conexao:
+            conexao.close()
+
+
+# ====================================================
+# CADASTRAR LANÇAMENTO FINANCEIRO
+# ====================================================
+
+@app.route('/api/financeiro', methods=['POST'])
+def cadastrar_financeiro():
+
+    if not esta_logado():
+        return jsonify({
+            "erro": "Acesso não autorizado."
+        }), 401
+
+    dados = request.get_json(silent=True) or {}
+
+    descricao = (dados.get('descricao') or '').strip()
+    tipo = (dados.get('tipo') or '').strip()
+    categoria = (dados.get('categoria') or '').strip()
+    valor = dados.get('valor')
+    data_vencimento = dados.get('data_vencimento') or None
+    data_pagamento = dados.get('data_pagamento') or None
+    status = (dados.get('status') or 'Pendente').strip()
+    contrato_id = dados.get('contrato_id') or None
+    observacoes = (dados.get('observacoes') or '').strip()
+
+    if not descricao or valor is None or valor == '':
+        return jsonify({
+            "erro": "Informe a descrição e o valor."
+        }), 400
+
+    if tipo not in ['Receita', 'Despesa']:
+        return jsonify({
+            "erro": "Tipo de lançamento inválido."
+        }), 400
+
+    if status not in ['Pendente', 'Pago', 'Recebido']:
+        return jsonify({
+            "erro": "Situação inválida."
+        }), 400
+
+    try:
+        valor = float(valor)
+
+        if valor <= 0:
+            raise ValueError()
+
+        if contrato_id is not None:
+            contrato_id = int(contrato_id)
+
+    except (ValueError, TypeError):
+        return jsonify({
+            "erro": "Informe um valor válido e maior que zero."
+        }), 400
+
+    conexao = None
+    cursor = None
+
+    try:
+        conexao = conectar_banco()
+
+        cursor = conexao.cursor(
+            cursor_factory=RealDictCursor
+        )
+
+        sql = """
+            INSERT INTO financeiro (
+                descricao,
+                tipo,
+                categoria,
+                valor,
+                data_vencimento,
+                data_pagamento,
+                status,
+                contrato_id,
+                observacoes
+            )
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s)
+            RETURNING id
+        """
+
+        cursor.execute(sql, (
+            descricao,
+            tipo,
+            categoria or None,
+            valor,
+            data_vencimento,
+            data_pagamento,
+            status,
+            contrato_id,
+            observacoes or None
+        ))
+
+        novo_lancamento = cursor.fetchone()
+
+        conexao.commit()
+
+        return jsonify({
+            "mensagem": "Lançamento financeiro cadastrado com sucesso!",
+            "id": novo_lancamento['id']
+        }), 201
+
+    except psycopg2.Error as erro:
+
+        if conexao:
+            conexao.rollback()
+
+        print("Erro ao cadastrar lançamento:", erro)
+
+        return jsonify({
+            "erro": "Não foi possível cadastrar o lançamento."
+        }), 500
+
+    finally:
+        if cursor:
+            cursor.close()
+
+        if conexao:
+            conexao.close()
+
+
+# ====================================================
+# EXCLUIR LANÇAMENTO FINANCEIRO
+# ====================================================
+
+@app.route('/api/financeiro/<int:id>', methods=['DELETE'])
+def excluir_financeiro(id):
+
+    if not esta_logado():
+        return jsonify({
+            "erro": "Acesso não autorizado."
+        }), 401
+
+    conexao = None
+    cursor = None
+
+    try:
+        conexao = conectar_banco()
+
+        cursor = conexao.cursor()
+
+        cursor.execute(
+            "DELETE FROM financeiro WHERE id = %s",
+            (id,)
+        )
+
+        if cursor.rowcount == 0:
+            return jsonify({
+                "erro": "Lançamento não encontrado."
+            }), 404
+
+        conexao.commit()
+
+        return jsonify({
+            "mensagem": "Lançamento excluído com sucesso!"
+        }), 200
+
+    except psycopg2.Error as erro:
+
+        if conexao:
+            conexao.rollback()
+
+        print("Erro ao excluir lançamento:", erro)
+
+        return jsonify({
+            "erro": "Não foi possível excluir o lançamento."
+        }), 500
+
+    finally:
+        if cursor:
+            cursor.close()
+
+        if conexao:
+            conexao.close()
+    
+
 
 
 if __name__ == "__main__":

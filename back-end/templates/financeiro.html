@@ -1,0 +1,597 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Financeiro | SATI</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0d0d0d;
+            color: #fff;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        h1, h2 {
+            color: #d4af37;
+        }
+
+        header p {
+            color: #aaa;
+            margin-top: 5px;
+        }
+
+        .voltar {
+            color: #d4af37;
+            text-decoration: none;
+            border: 1px solid #d4af37;
+            padding: 10px 18px;
+            border-radius: 6px;
+        }
+
+        .resumos {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .card, .painel {
+            background: #181818;
+            border: 1px solid #333;
+            border-radius: 10px;
+            padding: 22px;
+        }
+
+        .card p {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        .card h2 {
+            margin-top: 10px;
+            font-size: 24px;
+        }
+
+        .painel {
+            margin-bottom: 25px;
+        }
+
+        .painel h2 {
+            font-size: 19px;
+            margin-bottom: 20px;
+        }
+
+        .formulario {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .campo {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .campo label {
+            color: #ddd;
+            font-size: 13px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            background: #0d0d0d;
+            color: #fff;
+            border: 1px solid #444;
+            border-radius: 6px;
+            font-family: inherit;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #d4af37;
+        }
+
+        .campo-completo {
+            grid-column: 1 / -1;
+        }
+
+        button {
+            background: #d4af37;
+            color: #111;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-family: inherit;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #f0c84b;
+        }
+
+        .mensagem {
+            margin-top: 15px;
+            font-size: 14px;
+        }
+
+        .tabela-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th, td {
+            padding: 13px;
+            text-align: left;
+            border-bottom: 1px solid #333;
+            font-size: 13px;
+        }
+
+        th {
+            color: #d4af37;
+        }
+
+        .excluir {
+            background: #8b2525;
+            color: white;
+            padding: 7px 11px;
+        }
+
+        .excluir:hover {
+            background: #b52d2d;
+        }
+
+        .vazio {
+            color: #aaa;
+            padding: 20px;
+            text-align: center;
+        }
+
+        @media (max-width: 700px) {
+            body {
+                padding: 15px;
+            }
+
+            .resumos {
+                grid-template-columns: 1fr;
+            }
+
+            .formulario {
+                grid-template-columns: 1fr;
+            }
+
+            .campo-completo {
+                grid-column: auto;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <header>
+        <div>
+            <h1>Financeiro</h1>
+            <p>Controle de receitas e despesas da imobiliária</p>
+        </div>
+
+        <a href="/dashboard" class="voltar">← Voltar ao painel</a>
+    </header>
+
+    <section class="resumos">
+
+        <div class="card">
+            <p>Total de receitas recebidas</p>
+            <h2 id="totalReceitas">R$ 0,00</h2>
+        </div>
+
+        <div class="card">
+            <p>Total de despesas pagas</p>
+            <h2 id="totalDespesas">R$ 0,00</h2>
+        </div>
+
+        <div class="card">
+            <p>Saldo realizado</p>
+            <h2 id="saldo">R$ 0,00</h2>
+        </div>
+
+    </section>
+
+    <section class="painel">
+        <h2>Novo lançamento</h2>
+
+        <form id="formFinanceiro" class="formulario">
+
+            <div class="campo">
+                <label for="descricao">Descrição *</label>
+                <input type="text" id="descricao" required
+                    placeholder="Ex.: Pagamento de comissão">
+            </div>
+
+            <div class="campo">
+                <label for="tipo">Tipo *</label>
+                <select id="tipo" required>
+                    <option value="">Selecione</option>
+                    <option value="Receita">Receita</option>
+                    <option value="Despesa">Despesa</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="categoria">Categoria</label>
+                <input type="text" id="categoria"
+                    placeholder="Ex.: Comissão, aluguel, água">
+            </div>
+
+            <div class="campo">
+                <label for="valor">Valor (R$) *</label>
+                <input type="number" id="valor" min="0.01"
+                    step="0.01" required placeholder="0,00">
+            </div>
+
+            <div class="campo">
+                <label for="data_vencimento">Data de vencimento</label>
+                <input type="date" id="data_vencimento">
+            </div>
+
+            <div class="campo">
+                <label for="data_pagamento">Data de pagamento/recebimento</label>
+                <input type="date" id="data_pagamento">
+            </div>
+
+            <div class="campo">
+                <label for="status">Situação *</label>
+                <select id="status" required>
+                    <option value="Pendente">Pendente</option>
+                    <option value="Pago">Pago</option>
+                    <option value="Recebido">Recebido</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="contrato_id">Vincular a contrato</label>
+                <select id="contrato_id">
+                    <option value="">Nenhum contrato</option>
+                </select>
+            </div>
+
+            <div class="campo campo-completo">
+                <label for="observacoes">Observações</label>
+                <textarea id="observacoes"
+                    placeholder="Informações adicionais..."></textarea>
+            </div>
+
+            <div class="campo campo-completo">
+                <button type="submit">Cadastrar lançamento</button>
+            </div>
+
+        </form>
+
+        <p id="mensagem" class="mensagem"></p>
+    </section>
+
+    <section class="painel">
+        <h2>Histórico financeiro</h2>
+
+        <div class="tabela-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Descrição</th>
+                        <th>Tipo</th>
+                        <th>Categoria</th>
+                        <th>Valor</th>
+                        <th>Vencimento</th>
+                        <th>Situação</th>
+                        <th>Ação</th>
+                    </tr>
+                </thead>
+
+                <tbody id="listaFinanceiro">
+                    <tr>
+                        <td colspan="8" class="vazio">
+                            Carregando lançamentos...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</div>
+
+<script>
+    const API_URL = window.location.origin;
+
+    const form = document.getElementById('formFinanceiro');
+    const mensagem = document.getElementById('mensagem');
+    const lista = document.getElementById('listaFinanceiro');
+    const campoTipo = document.getElementById('tipo');
+    const campoStatus = document.getElementById('status');
+
+function atualizarSituacoes() {
+
+    const tipo = campoTipo.value;
+
+    const situacoes = tipo === 'Receita'
+        ? ['Pendente', 'Recebido']
+        : tipo === 'Despesa'
+            ? ['Pendente', 'Pago']
+            : ['Pendente'];
+
+    const situacaoAtual = campoStatus.value;
+
+    campoStatus.innerHTML = '';
+
+    situacoes.forEach(situacao => {
+        const opcao = document.createElement('option');
+
+        opcao.value = situacao;
+        opcao.textContent = situacao;
+
+        campoStatus.appendChild(opcao);
+    });
+
+    campoStatus.value = situacoes.includes(situacaoAtual)
+        ? situacaoAtual
+        : 'Pendente';
+}
+
+campoTipo.addEventListener('change', atualizarSituacoes);
+
+atualizarSituacoes();
+
+    function formatarMoeda(valor) {
+        return Number(valor || 0).toLocaleString('pt-BR', {
+            style: 'currency',
+            currency: 'BRL'
+        });
+    }
+
+    function formatarData(data) {
+        if (!data) return '—';
+
+        const texto = String(data).substring(0, 10);
+        const partes = texto.split('-');
+
+        if (partes.length !== 3) return '—';
+
+        return `${partes[2]}/${partes[1]}/${partes[0]}`;
+    }
+
+    function criarCelula(linha, texto) {
+        const celula = document.createElement('td');
+        celula.textContent = texto ?? '—';
+        linha.appendChild(celula);
+    }
+
+    async function carregarContratos() {
+        const campo = document.getElementById('contrato_id');
+
+        try {
+            const resposta = await fetch(`${API_URL}/api/contratos`, {
+                credentials: 'include'
+            });
+
+            if (!resposta.ok) return;
+
+            const contratos = await resposta.json();
+
+            contratos.forEach(contrato => {
+                const opcao = document.createElement('option');
+                opcao.value = contrato.id;
+                opcao.textContent =
+                    `Contrato #${contrato.id} - ${contrato.cliente_nome || 'Cliente'}`;
+                campo.appendChild(opcao);
+            });
+
+        } catch (erro) {
+            console.error('Erro ao carregar contratos:', erro);
+        }
+    }
+
+    async function carregarFinanceiro() {
+        try {
+            const resposta = await fetch(`${API_URL}/api/financeiro`, {
+                credentials: 'include'
+            });
+
+            if (!resposta.ok) {
+                throw new Error('Não foi possível consultar o financeiro.');
+            }
+
+            const lancamentos = await resposta.json();
+
+            lista.innerHTML = '';
+
+            let receitas = 0;
+            let despesas = 0;
+
+            lancamentos.forEach(item => {
+                const valor = Number(item.valor || 0);
+
+                if (item.tipo === 'Receita' && item.status === 'Recebido') {
+                    receitas += valor;
+                }
+
+                if (item.tipo === 'Despesa' && item.status === 'Pago') {
+                    despesas += valor;
+                }
+
+                const linha = document.createElement('tr');
+
+                criarCelula(linha, item.id);
+                criarCelula(linha, item.descricao);
+                criarCelula(linha, item.tipo);
+                criarCelula(linha, item.categoria || '—');
+                criarCelula(linha, formatarMoeda(valor));
+                criarCelula(linha, formatarData(item.data_vencimento));
+                criarCelula(linha, item.status);
+
+                const celulaAcao = document.createElement('td');
+                const botao = document.createElement('button');
+
+                botao.textContent = 'Excluir';
+                botao.className = 'excluir';
+                botao.addEventListener('click', () => excluirLancamento(item.id));
+
+                celulaAcao.appendChild(botao);
+                linha.appendChild(celulaAcao);
+
+                lista.appendChild(linha);
+            });
+
+            if (lancamentos.length === 0) {
+                const linha = document.createElement('tr');
+                const celula = document.createElement('td');
+
+                celula.colSpan = 8;
+                celula.className = 'vazio';
+                celula.textContent = 'Nenhum lançamento cadastrado.';
+
+                linha.appendChild(celula);
+                lista.appendChild(linha);
+            }
+
+            document.getElementById('totalReceitas').textContent =
+                formatarMoeda(receitas);
+
+            document.getElementById('totalDespesas').textContent =
+                formatarMoeda(despesas);
+
+            document.getElementById('saldo').textContent =
+                formatarMoeda(receitas - despesas);
+
+        } catch (erro) {
+            console.error(erro);
+            lista.innerHTML = '';
+
+            const linha = document.createElement('tr');
+            const celula = document.createElement('td');
+
+            celula.colSpan = 8;
+            celula.className = 'vazio';
+            celula.textContent = 'Erro ao carregar os lançamentos.';
+
+            linha.appendChild(celula);
+            lista.appendChild(linha);
+        }
+    }
+
+    form.addEventListener('submit', async function(evento) {
+        evento.preventDefault();
+
+        const dados = {
+            descricao: document.getElementById('descricao').value.trim(),
+            tipo: document.getElementById('tipo').value,
+            categoria: document.getElementById('categoria').value.trim(),
+            valor: document.getElementById('valor').value,
+            data_vencimento: document.getElementById('data_vencimento').value,
+            data_pagamento: document.getElementById('data_pagamento').value,
+            status: document.getElementById('status').value,
+            contrato_id: document.getElementById('contrato_id').value || null,
+            observacoes: document.getElementById('observacoes').value.trim()
+        };
+
+        try {
+            const resposta = await fetch(`${API_URL}/api/financeiro`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                credentials: 'include',
+                body: JSON.stringify(dados)
+            });
+
+            const resultado = await resposta.json();
+
+            if (!resposta.ok) {
+                throw new Error(resultado.erro || 'Erro ao cadastrar lançamento.');
+            }
+
+            mensagem.textContent = resultado.mensagem;
+            mensagem.style.color = '#d4af37';
+
+            form.reset();
+
+            await carregarFinanceiro();
+
+        } catch (erro) {
+            mensagem.textContent = erro.message;
+            mensagem.style.color = '#ff7777';
+        }
+    });
+
+    async function excluirLancamento(id) {
+        if (!confirm('Deseja realmente excluir este lançamento?')) {
+            return;
+        }
+
+        try {
+            const resposta = await fetch(`${API_URL}/api/financeiro/${id}`, {
+                method: 'DELETE',
+                credentials: 'include'
+            });
+
+            const resultado = await resposta.json();
+
+            if (!resposta.ok) {
+                throw new Error(resultado.erro || 'Erro ao excluir lançamento.');
+            }
+
+            mensagem.textContent = resultado.mensagem;
+            mensagem.style.color = '#d4af37';
+
+            await carregarFinanceiro();
+
+        } catch (erro) {
+            mensagem.textContent = erro.message;
+            mensagem.style.color = '#ff7777';
+        }
+    }
+
+    carregarContratos();
+    carregarFinanceiro();
+</script>
+
+</body>
+</html>
