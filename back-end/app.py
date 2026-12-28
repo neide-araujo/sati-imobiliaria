@@ -122,76 +122,64 @@ def pagina_dashboard():
     return render_template('dashboard.html')
 
 # ====================================================
-# CLIENTES — EXIBIR PÁGINA
+# VISITAS — EXIBIR PÁGINA
 # ====================================================
 
-@app.route('/clientes')
-def pagina_clientes():
+@app.route('/visitas')
+def pagina_visitas():
 
     if not esta_logado():
         return redirect('/login')
 
-    return render_template('clientes.html')
-
+    return render_template('visitas.html')
 
 # ====================================================
-# CADASTRAR CLIENTE
+# VISITAS — LISTAR
 # ====================================================
-
-@app.route('/api/clientes', methods=['POST'])
-def cadastrar_cliente():
+# ====================================================
+# VISITAS — CADASTRAR
+# ====================================================
+@app.route('/api/visitas', methods=['GET'])
+def listar_visitas():
 
     if not esta_logado():
         return jsonify({"erro": "Acesso não autorizado."}), 401
-
-    dados = request.get_json(silent=True) or {}
-
-    nome = (dados.get('nome') or '').strip()
-    cpf = (dados.get('cpf') or '').strip()
-    email = (dados.get('email') or '').strip()
-    telefone = (dados.get('telefone') or '').strip()
-    endereco = (dados.get('endereco') or '').strip()
-    observacoes = (dados.get('observacoes') or '').strip()
-
-    if not nome:
-        return jsonify({"erro": "Informe o nome do cliente."}), 400
 
     conexao = None
     cursor = None
 
     try:
         conexao = conectar_banco()
-        cursor = conexao.cursor()
+        cursor = conexao.cursor(
+            cursor_factory=RealDictCursor
+        )
 
-        sql = """
-            INSERT INTO clientes
-            (nome, cpf, email, telefone, endereco, observacoes)
-            VALUES (%s, %s, %s, %s, %s, %s)
-            RETURNING id
-        """
+        cursor.execute("""
+            SELECT
+                v.id,
+                v.cliente_id,
+                v.imovel_id,
+                c.nome AS cliente_nome,
+                i.titulo AS imovel_titulo,
+                v.data_visita::text AS data_visita,
+                v.horario::text AS horario,
+                v.status,
+                v.observacoes
+            FROM visitas v
+            JOIN clientes c ON c.id = v.cliente_id
+            JOIN imoveis i ON i.id = v.imovel_id
+            ORDER BY v.data_visita, v.horario
+        """)
 
-        cursor.execute(sql, (
-            nome, cpf or None, email or None,
-            telefone or None, endereco or None,
-            observacoes or None
-        ))
+        visitas = cursor.fetchall()
 
-        novo_id = cursor.fetchone()[0]
-        conexao.commit()
-
-        return jsonify({
-            "mensagem": "Cliente cadastrado com sucesso!",
-            "id": novo_id
-        }), 201
+        return jsonify(visitas), 200
 
     except psycopg2.Error as erro:
-        if conexao:
-            conexao.rollback()
-
-        print("Erro ao cadastrar cliente:", erro)
+        print("Erro ao listar visitas:", erro)
 
         return jsonify({
-            "erro": "Não foi possível cadastrar o cliente."
+            "erro": "Não foi possível consultar as visitas."
         }), 500
 
     finally:
@@ -200,7 +188,71 @@ def cadastrar_cliente():
         if conexao:
             conexao.close()
 
+@app.route('/api/visitas', methods=['POST'])
+def cadastrar_visita():
 
+    if not esta_logado():
+        return jsonify({"erro": "Acesso não autorizado."}), 401
+
+    dados = request.get_json(silent=True) or {}
+
+    cliente_id = dados.get('cliente_id')
+    imovel_id = dados.get('imovel_id')
+    data_visita = dados.get('data_visita')
+    horario = dados.get('horario')
+    status = dados.get('status', 'Agendada')
+    observacoes = dados.get('observacoes', '')
+
+    if not all([cliente_id, imovel_id, data_visita, horario]):
+        return jsonify({
+            "erro": "Preencha os campos obrigatórios."
+        }), 400
+
+    if status not in ['Agendada', 'Realizada', 'Cancelada']:
+        return jsonify({"erro": "Status inválido."}), 400
+
+    conexao = None
+    cursor = None
+
+    try:
+        conexao = conectar_banco()
+        cursor = conexao.cursor()
+
+        cursor.execute("""
+            INSERT INTO visitas (
+                cliente_id, imovel_id, data_visita,
+                horario, status, observacoes
+            )
+            VALUES (%s, %s, %s, %s, %s, %s)
+            RETURNING id
+        """, (
+            cliente_id, imovel_id, data_visita,
+            horario, status, observacoes
+        ))
+
+        visita_id = cursor.fetchone()[0]
+        conexao.commit()
+
+        return jsonify({
+            "mensagem": "Visita agendada com sucesso!",
+            "id": visita_id
+        }), 201
+
+    except psycopg2.Error as erro:
+        if conexao:
+            conexao.rollback()
+
+        print("Erro ao cadastrar visita:", erro)
+
+        return jsonify({
+            "erro": "Não foi possível cadastrar a visita."
+        }), 500
+
+    finally:
+        if cursor:
+            cursor.close()
+        if conexao:
+            conexao.close()
 # ====================================================
 # LISTAR CLIENTES
 # ====================================================

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Visitas | SATI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='admin.css') }}">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="logo-admin">
+            <span>Marcos Moscoso</span>
+        </div>
+
+        <nav>
+            <a href="/dashboard">🏠 Dashboard</a>
+            <a href="/gerenciar-imoveis">🏡 Imóveis</a>
+            <a href="/clientes">👥 Clientes</a>
+            <a href="/leads">📩 Leads</a>
+            <a href="/visitas" class="menu-ativo">📅 Visitas</a>
+            <a href="/contratos">📄 Contratos</a>
+            <a href="/financeiro">💰 Financeiro</a>
+        </nav>
+
+        <a href="https://marcosmoscosoimoveis.com.br/"
+           class="voltar-site">
+            ← Voltar para o site
+        </a>
+    </aside>
+
+    <main class="main-content">
+        <h1>📅 Gerenciamento de visitas</h1>
+
+        <p>Agende e acompanhe as visitas aos imóveis.</p>
+
+        <section>
+            <h2>Agendar visita</h2>
+
+            <form id="formVisita">
+
+                <label for="cliente_id">Cliente</label>
+                <select id="cliente_id" required>
+                    <option value="">Selecione o cliente</option>
+                </select>
+
+                <label for="imovel_id">Imóvel</label>
+                <select id="imovel_id" required>
+                    <option value="">Selecione o imóvel</option>
+                </select>
+
+                <label for="data_visita">Data da visita</label>
+                <input type="date" id="data_visita" required>
+
+                <label for="horario">Horário</label>
+                <input type="time" id="horario" required>
+
+                <label for="status">Status</label>
+                <select id="status">
+                    <option value="Agendada">Agendada</option>
+                    <option value="Realizada">Realizada</option>
+                    <option value="Cancelada">Cancelada</option>
+                </select>
+
+                <label for="observacoes">Observações</label>
+                <textarea id="observacoes" rows="3"></textarea>
+
+                <button type="submit">Agendar visita</button>
+
+            </form>
+
+            <p id="mensagem"></p>
+        </section>
+
+        <section>
+            <h2>Visitas agendadas</h2>
+            <div id="listaVisitas"></div>
+        </section>
+
+    </main>
+    <script>
+async function carregarClientes() {
+    try {
+        const resposta = await fetch('/api/clientes');
+        const clientes = await resposta.json();
+
+        const campo = document.getElementById('cliente_id');
+
+        clientes.forEach(cliente => {
+            const opcao = document.createElement('option');
+            opcao.value = cliente.id;
+            opcao.textContent = cliente.nome;
+            campo.appendChild(opcao);
+        });
+
+    } catch (erro) {
+        console.error('Erro ao carregar clientes:', erro);
+    }
+}
+
+async function carregarImoveis() {
+    try {
+        const resposta = await fetch('/imoveis');
+        const imoveis = await resposta.json();
+
+        const campo = document.getElementById('imovel_id');
+
+        imoveis.forEach(imovel => {
+            const opcao = document.createElement('option');
+            opcao.value = imovel.id;
+            opcao.textContent = imovel.titulo + ' - ' + imovel.bairro;
+            campo.appendChild(opcao);
+        });
+
+    } catch (erro) {
+        console.error('Erro ao carregar imóveis:', erro);
+    }
+}
+
+carregarClientes();
+carregarImoveis();
+</script>
+</body>
+</html>
