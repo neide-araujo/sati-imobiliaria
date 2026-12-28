@@ -7,7 +7,26 @@
 
     <title>Painel | Marcos Moscoso</title>
 
-    <link rel="stylesheet" href="/static/admin.css">
+    <!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Painel | Marcos Moscoso</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,7 +54,8 @@
                🏡 Imóveis
             </a>
 
-            <a href="#">
+             <a href="{{ url_for('pagina_clientes') }}">
+            
                 👥 Clientes
             </a>
 

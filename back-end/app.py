@@ -120,6 +120,181 @@ def pagina_dashboard():
     if not esta_logado():
         return redirect('/login')
     return render_template('dashboard.html')
+
+# ====================================================
+# CLIENTES — EXIBIR PÁGINA
+# ====================================================
+
+@app.route('/clientes')
+def pagina_clientes():
+
+    if not esta_logado():
+        return redirect('/login')
+
+    return render_template('clientes.html')
+
+
+# ====================================================
+# CADASTRAR CLIENTE
+# ====================================================
+
+@app.route('/api/clientes', methods=['POST'])
+def cadastrar_cliente():
+
+    if not esta_logado():
+        return jsonify({"erro": "Acesso não autorizado."}), 401
+
+    dados = request.get_json(silent=True) or {}
+
+    nome = (dados.get('nome') or '').strip()
+    cpf = (dados.get('cpf') or '').strip()
+    email = (dados.get('email') or '').strip()
+    telefone = (dados.get('telefone') or '').strip()
+    endereco = (dados.get('endereco') or '').strip()
+    observacoes = (dados.get('observacoes') or '').strip()
+
+    if not nome:
+        return jsonify({"erro": "Informe o nome do cliente."}), 400
+
+    conexao = None
+    cursor = None
+
+    try:
+        conexao = conectar_banco()
+        cursor = conexao.cursor()
+
+        sql = """
+            INSERT INTO clientes
+            (nome, cpf, email, telefone, endereco, observacoes)
+            VALUES (%s, %s, %s, %s, %s, %s)
+            RETURNING id
+        """
+
+        cursor.execute(sql, (
+            nome, cpf or None, email or None,
+            telefone or None, endereco or None,
+            observacoes or None
+        ))
+
+        novo_id = cursor.fetchone()[0]
+        conexao.commit()
+
+        return jsonify({
+            "mensagem": "Cliente cadastrado com sucesso!",
+            "id": novo_id
+        }), 201
+
+    except psycopg2.Error as erro:
+        if conexao:
+            conexao.rollback()
+
+        print("Erro ao cadastrar cliente:", erro)
+
+        return jsonify({
+            "erro": "Não foi possível cadastrar o cliente."
+        }), 500
+
+    finally:
+        if cursor:
+            cursor.close()
+        if conexao:
+            conexao.close()
+
+
+# ====================================================
+# LISTAR CLIENTES
+# ====================================================
+
+@app.route('/api/clientes', methods=['GET'])
+def listar_clientes():
+
+    if not esta_logado():
+        return jsonify({"erro": "Acesso não autorizado."}), 401
+
+    conexao = None
+    cursor = None
+
+    try:
+        conexao = conectar_banco()
+
+        cursor = conexao.cursor(
+            cursor_factory=RealDictCursor
+        )
+
+        cursor.execute("""
+            SELECT id, nome, cpf, email, telefone,
+                   endereco, observacoes, criado_em
+            FROM clientes
+            ORDER BY id DESC
+        """)
+
+        clientes = cursor.fetchall()
+
+        return jsonify(clientes), 200
+
+    except psycopg2.Error as erro:
+        print("Erro ao listar clientes:", erro)
+
+        return jsonify({
+            "erro": "Não foi possível consultar os clientes."
+        }), 500
+
+    finally:
+        if cursor:
+            cursor.close()
+        if conexao:
+            conexao.close()
+
+
+# ====================================================
+# EXCLUIR CLIENTE
+# ====================================================
+
+@app.route('/api/clientes/<int:cliente_id>', methods=['DELETE'])
+def excluir_cliente(cliente_id):
+
+    if not esta_logado():
+        return jsonify({"erro": "Acesso não autorizado."}), 401
+
+    conexao = None
+    cursor = None
+
+    try:
+        conexao = conectar_banco()
+        cursor = conexao.cursor()
+
+        cursor.execute(
+            "DELETE FROM clientes WHERE id = %s",
+            (cliente_id,)
+        )
+
+        if cursor.rowcount == 0:
+            conexao.rollback()
+            return jsonify({
+                "erro": "Cliente não encontrado."
+            }), 404
+
+        conexao.commit()
+
+        return jsonify({
+            "mensagem": "Cliente excluído com sucesso!"
+        }), 200
+
+    except psycopg2.Error as erro:
+        if conexao:
+            conexao.rollback()
+
+        print("Erro ao excluir cliente:", erro)
+
+        return jsonify({
+            "erro": "Não foi possível excluir o cliente."
+        }), 500
+
+    finally:
+        if cursor:
+            cursor.close()
+        if conexao:
+            conexao.close()
 # ====================================================
 # PÁGINA DE GERENCIAMENTO DE IMÓVEIS
 # ====================================================
