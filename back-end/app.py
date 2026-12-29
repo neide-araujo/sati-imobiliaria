@@ -357,7 +357,9 @@ def pagina_gerenciar_imoveis():
     if not esta_logado():
         return redirect('/login')
 
-    return render_template('gerenciar-imoveis.html')# ====================================================
+    return render_template('gerenciar-imoveis.html')
+
+# ====================================================
 # PÁGINA DE GERENCIAMENTO DE IMÓVEIS
 # ==============================================
 
@@ -375,6 +377,17 @@ def pagina_leads():
     if not esta_logado():
         return redirect('/login')
     return render_template('leads.html')
+# ====================================================
+# CLIENTES — EXIBIR PÁGINA
+# ====================================================
+
+@app.route('/clientes')
+def pagina_clientes():
+
+    if not esta_logado():
+        return redirect('/login')
+
+    return render_template('clientes.html')
 
 
 # ====================================================

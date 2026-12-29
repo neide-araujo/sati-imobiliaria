@@ -33,56 +33,123 @@
         </a>
     </aside>
 
-    <main class="main-content">
-        <h1>📅 Gerenciamento de visitas</h1>
+ 
+<main class="main-content">
+    <h1>📅 Gerenciamento de visitas</h1>
+    <p>Agende e acompanhe as visitas aos imóveis.</p>
 
-        <p>Agende e acompanhe as visitas aos imóveis.</p>
+    <!-- FORMULÁRIO DE AGENDAMENTO -->
+    <section>
+        <h2>Agendar visita</h2>
 
-        <section>
-            <h2>Agendar visita</h2>
+        <form id="formVisita">
+            <label for="cliente_id">Cliente</label>
+            <select id="cliente_id" required>
+                <option value="">Selecione o cliente</option>
+            </select>
 
-            <form id="formVisita">
+            <label for="imovel_id">Imóvel</label>
+            <select id="imovel_id" required>
+                <option value="">Selecione o imóvel</option>
+            </select>
 
-                <label for="cliente_id">Cliente</label>
-                <select id="cliente_id" required>
-                    <option value="">Selecione o cliente</option>
-                </select>
+            <label for="data_visita">Data da visita</label>
+            <input type="date" id="data_visita" required>
 
-                <label for="imovel_id">Imóvel</label>
-                <select id="imovel_id" required>
-                    <option value="">Selecione o imóvel</option>
-                </select>
+            <label for="horario">Horário</label>
+            <input type="time" id="horario" required>
 
-                <label for="data_visita">Data da visita</label>
-                <input type="date" id="data_visita" required>
+            <label for="status">Status</label>
+            <select id="status">
+                <option value="Agendada">Agendada</option>
+                <option value="Realizada">Realizada</option>
+                <option value="Cancelada">Cancelada</option>
+            </select>
 
-                <label for="horario">Horário</label>
-                <input type="time" id="horario" required>
+            <label for="observacoes">Observações</label>
+            <textarea id="observacoes" rows="3"></textarea>
 
-                <label for="status">Status</label>
-                <select id="status">
-                    <option value="Agendada">Agendada</option>
-                    <option value="Realizada">Realizada</option>
-                    <option value="Cancelada">Cancelada</option>
-                </select>
+            <button type="submit">Agendar visita</button>
+        </form>
 
-                <label for="observacoes">Observações</label>
-                <textarea id="observacoes" rows="3"></textarea>
+        <p id="mensagem"></p>
+    </section>
 
-                <button type="submit">Agendar visita</button>
+    <!-- CALENDÁRIO -->
+    <section class="agenda-visitas">
+        <h2>📅 Agenda mensal</h2>
 
-            </form>
+        <div class="calendario-cabecalho">
+            <button type="button" id="mesAnterior">❮</button>
+            <h3 id="mesAtual"></h3>
+            <button type="button" id="proximoMes">❯</button>
+        </div>
 
-            <p id="mensagem"></p>
-        </section>
+        <div class="calendario-semana">
+            <span>Dom</span>
+            <span>Seg</span>
+            <span>Ter</span>
+            <span>Qua</span>
+            <span>Qui</span>
+            <span>Sex</span>
+            <span>Sáb</span>
+        </div>
 
-        <section>
-            <h2>Visitas agendadas</h2>
-            <div id="listaVisitas"></div>
-        </section>
+        <div id="calendarioDias" class="calendario-dias"></div>
 
-    </main>
+        <h3>Visitas do dia selecionado</h3>
+        <div id="visitasDoDia">
+            Selecione uma data no calendário.
+        </div>
+    </section>
+
+    <!-- LISTA COMPLETA -->
+    <section>
+        <h2>📋 Todas as visitas</h2>
+        <div id="listaVisitas"></div>
+    </section>
+</main>
+
     <script>
+
+document.getElementById('formVisita').addEventListener('submit', async function(event) {
+    event.preventDefault();
+
+    const dados = {
+        cliente_id: document.getElementById('cliente_id').value,
+        imovel_id: document.getElementById('imovel_id').value,
+        data_visita: document.getElementById('data_visita').value,
+        horario: document.getElementById('horario').value,
+        status: document.getElementById('status').value,
+        observacoes: document.getElementById('observacoes').value
+    };
+
+    try {
+        const resposta = await fetch('/api/visitas', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(dados)
+        });
+
+        const resultado = await resposta.json();
+
+        document.getElementById('mensagem').textContent =
+            resultado.mensagem || resultado.erro;
+
+        if (resposta.ok) {
+            document.getElementById('formVisita').reset();
+            await carregarVisitas();
+        }
+
+    } catch (erro) {
+        console.error('Erro:', erro);
+        document.getElementById('mensagem').textContent =
+            'Erro ao enviar a visita.';
+    }
+});
+
 async function carregarClientes() {
     try {
         const resposta = await fetch('/api/clientes');
@@ -123,6 +190,127 @@ async function carregarImoveis() {
 
 carregarClientes();
 carregarImoveis();
+
+
+let dataCalendario = new Date();
+
+async function mostrarCalendario() {
+    const ano = dataCalendario.getFullYear();
+    const mes = dataCalendario.getMonth();
+    const respostaVisitas = await fetch('/api/visitas');
+const visitas = await respostaVisitas.json();
+
+const diasComVisitas = visitas
+    .filter(visita => visita.status === 'Agendada')
+    .map(visita => visita.data_visita);
+
+    const nomeMes = dataCalendario.toLocaleDateString('pt-BR', {
+        month: 'long',
+        year: 'numeric'
+    });
+
+    document.getElementById('mesAtual').textContent =
+        nomeMes.charAt(0).toUpperCase() + nomeMes.slice(1);
+
+    const calendario = document.getElementById('calendarioDias');
+    calendario.innerHTML = '';
+
+    const primeiroDia = new Date(ano, mes, 1).getDay();
+    const totalDias = new Date(ano, mes + 1, 0).getDate();
+
+    for (let i = 0; i < primeiroDia; i++) {
+        const vazio = document.createElement('div');
+        vazio.className = 'dia-vazio';
+        calendario.appendChild(vazio);
+    }
+ for (let dia = 1; dia <= totalDias; dia++) {
+        const botao = document.createElement('button');
+
+    botao.className = 'dia-calendario';
+    botao.textContent = dia;
+
+const dataDoDia =
+           `${ano}-${String(mes + 1).padStart(2, '0')}-${String(dia).padStart(2, '0')}`;
+
+
+if (diasComVisitas.includes(dataDoDia)) {
+    botao.classList.add('dia-com-visita');
+}
+        botao.addEventListener('click', function() {
+            const dataSelecionada =
+                `${ano}-${String(mes + 1).padStart(2, '0')}-${String(dia).padStart(2, '0')}`;
+
+            mostrarVisitasDoDia(dataSelecionada);
+        });
+
+        calendario.appendChild(botao);
+    }
+}
+
+document.getElementById('mesAnterior').addEventListener('click', function() {
+    dataCalendario.setMonth(dataCalendario.getMonth() - 1);
+    mostrarCalendario();
+});
+
+document.getElementById('proximoMes').addEventListener('click', function() {
+    dataCalendario.setMonth(dataCalendario.getMonth() + 1);
+    mostrarCalendario();
+});
+
+mostrarCalendario();
+
+async function mostrarVisitasDoDia(dataSelecionada) {
+    const area = document.getElementById('visitasDoDia');
+
+    area.innerHTML = 'Carregando visitas...';
+
+    try {
+        const resposta = await fetch('/api/visitas');
+        const visitas = await resposta.json();
+
+        if (!resposta.ok) {
+            area.textContent = 'Não foi possível carregar as visitas.';
+            return;
+        }
+
+        const visitasDoDia = visitas.filter(visita =>
+            visita.data_visita === dataSelecionada
+        );
+
+        area.innerHTML = '';
+
+        if (visitasDoDia.length === 0) {
+            area.textContent = 'Nenhuma visita agendada para este dia.';
+            return;
+        }
+
+        visitasDoDia.forEach(visita => {
+            const cartao = document.createElement('div');
+            cartao.className = 'cartao-visita';
+
+            const titulo = document.createElement('h3');
+            titulo.textContent = visita.cliente_nome;
+
+            const imovel = document.createElement('p');
+            imovel.textContent = 'Imóvel: ' + visita.imovel_titulo;
+
+            const horario = document.createElement('p');
+            horario.textContent = 'Horário: ' + visita.horario;
+
+            const status = document.createElement('p');
+            status.textContent = 'Status: ' + visita.status;
+
+            cartao.append(titulo, imovel, horario, status);
+            area.appendChild(cartao);
+        });
+
+    } catch (erro) {
+        console.error('Erro ao buscar visitas:', erro);
+        area.textContent = 'Erro ao carregar as visitas.';
+    }
+}
+
+
 </script>
 </body>
 </html>

@@ -742,3 +742,72 @@ body {
     }
 
 }
+
+/* CALENDÁRIO DE VISITAS SATI */
+
+.agenda-visitas {
+    margin-top: 30px;
+    padding: 25px;
+    background: #0d0d0d;
+    border: 1px solid #d4af37;
+    border-radius: 15px;
+    color: #ffffff;
+}
+
+.calendario-cabecalho {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 20px 0;
+}
+
+.calendario-cabecalho button {
+    background: #d4af37;
+    color: #0d0d0d;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.calendario-semana,
+.calendario-dias {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 8px;
+    text-align: center;
+}
+
+.calendario-semana span {
+    color: #d4af37;
+    font-weight: bold;
+    padding: 10px 0;
+}
+
+.dia-calendario,
+.dia-vazio {
+    min-height: 45px;
+}
+
+.dia-calendario {
+    background: #1c1c1c;
+    color: #ffffff;
+    border: 1px solid #333333;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.dia-calendario:hover,
+.dia-calendario.dia-com-visita {
+    background: #d4af37;
+    color: #0d0d0d;
+    font-weight: bold;
+}
+
+.cartao-visita {
+    background: #1c1c1c;
+    border: 1px solid #d4af37;
+    border-radius: 10px;
+    padding: 15px;
+    margin: 12px 0;
+}
